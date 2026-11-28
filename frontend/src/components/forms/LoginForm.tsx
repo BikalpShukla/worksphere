@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -19,6 +20,8 @@ interface LoginFormProps {
 export default function LoginForm({
   onSubmit,
 }: LoginFormProps) {
+  const [submitError, setSubmitError] = useState("");
+
   const {
     register,
     handleSubmit,
@@ -31,9 +34,21 @@ export default function LoginForm({
     },
   });
 
+  const handleLoginSubmit = async (data: LoginFormData) => {
+    setSubmitError("");
+
+    try {
+      await onSubmit(data);
+    } catch {
+      setSubmitError(
+        "Unable to sign in. Please try again."
+      );
+    }
+  };
+
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(handleLoginSubmit)}
       className="flex flex-col gap-5"
       noValidate
     >
@@ -76,6 +91,15 @@ export default function LoginForm({
           {...register("password")}
         />
       </FormField>
+
+      {submitError && (
+        <p
+          role="alert"
+          className="rounded-md bg-red-50 p-3 text-sm text-red-600"
+        >
+          {submitError}
+        </p>
+      )}
 
       <Button
         type="submit"
