@@ -1,0 +1,38 @@
+
+name: worksphere-test
+
+services:
+  postgres-test:
+    image: postgres:16
+
+    restart: "no"
+
+    environment:
+      POSTGRES_DB: worksphere_test
+      POSTGRES_USER: worksphere_test_user
+      POSTGRES_PASSWORD: worksphere_test_password
+
+    ports:
+      - "127.0.0.1:5434:5432"
+
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+    networks:
+      - worksphere_test_network
+
+volumes:
+  postgres_test_data:
+
+networks:
+  worksphere_test_network:
+    driver: bridge

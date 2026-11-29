@@ -1,3 +1,4 @@
+
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -6,9 +7,19 @@ export default defineConfig({
 
     globals: false,
 
+    setupFiles: ["./tests/setup.ts"],
+
+    isolate: true,
+
     include: [
       "src/**/*.{test,spec}.ts",
       "tests/**/*.{test,spec}.ts",
+    ],
+
+    exclude: [
+      "**/node_modules/**",
+      "**/dist/**",
+      "tests/integration/**",
     ],
 
     clearMocks: true,
@@ -28,6 +39,7 @@ export default defineConfig({
         "**/*.test.ts",
         "**/*.spec.ts",
         "**/*.d.ts",
+        "src/generated/**",
       ],
     },
   },

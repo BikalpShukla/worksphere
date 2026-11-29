@@ -1,8 +1,8 @@
-
 # Environment secrets
 .env
 .env.*
 !.env.example
+!.env.test.example
 
 # Node.js
 node_modules/

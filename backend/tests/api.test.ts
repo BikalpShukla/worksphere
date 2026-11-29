@@ -1,3 +1,4 @@
+
 import { describe, it, expect } from "vitest";
 import request from "supertest";
 
@@ -42,14 +43,16 @@ describe("WorkSphere API Integration Tests", () => {
       );
     });
 
-    it("should return the configured environment", async () => {
+    it("should return the configured test environment", async () => {
       const response = await request(app).get(
         "/api/v1/health"
       );
 
-      expect(response.body.environment).toBe(
-        env.NODE_ENV
-      );
+      expect(response.status).toBe(200);
+
+      expect(env.NODE_ENV).toBe("test");
+
+      expect(response.body.environment).toBe("test");
     });
 
     it("should return a valid ISO timestamp", async () => {
