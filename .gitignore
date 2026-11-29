@@ -19,3 +19,6 @@ __pycache__/
 
 # IDE
 .vscode/
+
+# Test coverage reports
+coverage/
