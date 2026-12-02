@@ -1,16 +1,25 @@
-
 "use client";
 
-import { Provider } from "react-redux";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
-import { store } from "@/store";
+
+import { Provider } from "react-redux";
+
+import {
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
+
+import { makeStore } from "@/store";
+
+import AuthBootstrap from "@/features/auth/AuthBootstrap";
 
 export default function AppProviders({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [store] = useState(makeStore);
+
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -20,6 +29,10 @@ export default function AppProviders({
             refetchOnWindowFocus: false,
             retry: 1,
           },
+
+          mutations: {
+            retry: false,
+          },
         },
       })
   );
@@ -27,6 +40,8 @@ export default function AppProviders({
   return (
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
+        <AuthBootstrap />
+
         {children}
       </QueryClientProvider>
     </Provider>

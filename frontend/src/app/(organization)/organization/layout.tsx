@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
+
 import RoleLayout from "@/components/layout/RoleLayout";
+import AuthGuard from "@/features/auth/AuthGuard";
+import SessionControls from "@/features/auth/SessionControls";
 
 export default function OrganizationLayout({
   children,
@@ -7,8 +10,13 @@ export default function OrganizationLayout({
   children: ReactNode;
 }) {
   return (
-    <RoleLayout role="Organization Owner">
-      {children}
-    </RoleLayout>
+    <AuthGuard requiredRole="ORGANIZATION_OWNER">
+      <RoleLayout
+        role="Organization Owner"
+        sessionControls={<SessionControls />}
+      >
+        {children}
+      </RoleLayout>
+    </AuthGuard>
   );
 }

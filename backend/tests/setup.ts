@@ -1,4 +1,3 @@
-
 // ==========================================
 // WorkSphere Automated Test Environment
 // ==========================================
@@ -10,6 +9,10 @@ process.env.PORT = "5000";
 
 process.env.CORS_ORIGIN =
   "http://localhost:3000";
+
+// ==========================================
+// Database configuration
+// ==========================================
 
 // Non-production placeholder database credentials
 process.env.DATABASE_URL =
@@ -25,6 +28,36 @@ process.env.DATABASE_STATEMENT_TIMEOUT_MS = "5000";
 
 process.env.DATABASE_LOCK_TIMEOUT_MS = "2000";
 
+// ==========================================
+// Authentication configuration
+// ==========================================
+
+// Fixed test-only secret.
+// Never use this secret in development or production.
+process.env.JWT_ACCESS_SECRET =
+  "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+process.env.JWT_ACCESS_TTL_SECONDS = "900";
+
+process.env.JWT_ISSUER = "worksphere-test-backend";
+
+process.env.JWT_AUDIENCE = "worksphere-test-api";
+
+// Refresh token configuration
+process.env.REFRESH_TOKEN_TTL_SECONDS = "604800";
+
+process.env.AUTH_COOKIE_NAME =
+  "worksphere_test_refresh_token";
+
+// Authentication rate limiting
+process.env.AUTH_RATE_LIMIT_WINDOW_MS = "900000";
+
+process.env.AUTH_RATE_LIMIT_MAX = "10";
+
+// ==========================================
+// Environment isolation and protection
+// ==========================================
+
 // Prevent accidental development database seeding
 process.env.ALLOW_DATABASE_SEED = "false";
 
@@ -35,3 +68,4 @@ delete process.env.POSTGRES_PASSWORD;
 delete process.env.POSTGRES_HOST;
 delete process.env.POSTGRES_PORT;
 delete process.env.SEED_PASSWORD;
+export {};

@@ -48,8 +48,7 @@ development infrastructure.
 Organization-level roles are represented through
 membership records.
 
-Production authentication and authorization services
-remain under development.
+Authentication and authorization services are implemented and tested locally. Production deployment verification remains pending.
 
 ## 4. Technology Stack
 
@@ -139,8 +138,7 @@ foundation-level connections or user interface access.
 Dashed connections represent planned or incomplete
 application integrations.
 
-The frontend authentication form is not yet connected
-to a production authentication API.
+The frontend authentication form is connected to the implemented backend authentication API. Production deployment verification remains pending.
 
 PostgreSQL is the authoritative system of record.
 
@@ -208,9 +206,9 @@ Implemented:
 - Role-specific layout foundations.
 - Frontend component tests.
 
-Role-specific layouts are currently interface
-foundations and are not protected by production
-authentication middleware.
+Role-specific layouts are integrated with authentication.
+Frontend route guards validate authentication and role access.
+Backend authorization remains the authoritative security boundary.
 
 ### 7.2 Backend Foundation
 
@@ -479,7 +477,7 @@ Invoke-RestMethod http://localhost:5000/api/v1/health/ready
 The readiness endpoint returns HTTP 503 when
 database connectivity is unavailable.
 
-Organization, authentication, project and task
+Organization, project and task
 business endpoints remain under development.
 
 ## 13. Automated Testing
@@ -574,16 +572,16 @@ under development.
 
 ## 14. Verified Testing Results
 
-Verification date: 29 November 2026.
+Latest regression verification: 1-2 December 2026.
 
 | Test category | Test files | Passed |
 |---|---:|---:|
-| Frontend tests | 6 | 40 |
-| Backend unit and API tests | 12 | 210 |
-| PostgreSQL integration tests | 10 | 163 |
-| Total | 28 | 413 |
+| Frontend tests | 22 | 320 |
+| Backend unit and API tests | 40 | 1230 |
+| PostgreSQL integration tests | 28 | 513 |
+| Total | 90 | 2063 |
 
-### 14.1 Database Integration Test Inventory
+### 14.1 Historical Database Foundation Test Inventory
 
 | Test category | Passed |
 |---|---:|
@@ -599,7 +597,7 @@ Verification date: 29 November 2026.
 | Database error mapping | 10 |
 | Total | 163 |
 
-### 14.2 Backend Unit Test Coverage
+### 14.2 Historical Backend Foundation Coverage
 
 | Metric | Coverage |
 |---|---:|
@@ -678,9 +676,7 @@ Implemented foundation-level security controls:
 The database schema includes support for
 authentication session persistence.
 
-Production authentication, token rotation,
-authorization and resource-level permission
-enforcement remain under development.
+Authentication, token rotation, authorization and resource-level permission enforcement are implemented and tested locally.
 
 Database foreign key constraints do not replace
 application-level access control.
@@ -703,8 +699,8 @@ application-level access control.
 | Frontend foundation | Implemented and tested |
 | Backend API foundation | Implemented and tested |
 | PostgreSQL database foundation | Implemented and tested |
-| Authentication and authorization | Pending production implementation |
-| Organization and membership services | Pending |
+| Authentication and authorization | Implemented and tested locally |
+| Organization and membership services | Membership retrieval implemented; remaining business operations pending |
 | Project and task services | Pending |
 | Python analytics processing | Pending |
 | FastAPI analytics service | Pending |
@@ -728,8 +724,8 @@ WorkSphere is currently under active development.
 
 The following capabilities are not yet complete:
 
-- Production authentication and authorization.
-- Protected frontend business pages.
+- Production authentication infrastructure verification.
+- Complete protected business dashboards.
 - Complete REST business API modules.
 - Production optimistic concurrency services.
 - API-level idempotency and response replay.
@@ -773,12 +769,119 @@ subject to subsequent implementation stages.
 
 Current milestone:
 
-Frontend foundation, backend foundation and
-PostgreSQL database foundation.
+Frontend foundation, backend foundation, PostgreSQL database foundation, authentication and authorization.
 
-The project currently includes 413 verified
+The project currently includes 2063 verified
 automated tests across frontend, backend and
 database integration testing.
 
 WorkSphere remains under active development
 and is not yet production-ready.
+
+## 22. Authentication and Authorization Milestone
+
+Assessment 04 introduces integrated authentication
+and authorization across the backend and frontend.
+
+### Implemented Capabilities
+
+- Argon2id password hashing.
+- Short-lived JWT access tokens.
+- Refresh-token rotation and reuse detection.
+- Persistent authentication sessions.
+- Current-session logout and logout-all.
+- Server-side session revocation checks.
+- Role-based permissions.
+- Tenant membership authorization.
+- Project and task resource authorization.
+- Protected role-specific frontend layouts.
+- Workspace selection.
+- Session restoration.
+- Frontend session identity protection.
+
+### Authentication API
+
+| Method | Endpoint |
+|---|---|
+| POST | /api/v1/auth/login |
+| POST | /api/v1/auth/refresh |
+| POST | /api/v1/auth/logout |
+| POST | /api/v1/auth/logout-all |
+| GET | /api/v1/auth/memberships |
+
+### Local Authentication Setup
+
+Configure the root environment file using .env.example.
+
+Required authentication configuration includes the
+JWT signing secret, issuer, audience and token lifetime.
+
+Use a cryptographically secure local JWT secret.
+
+Generate a 32-byte hexadecimal secret using:
+
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+Store the generated value privately in JWT_ACCESS_SECRET.
+
+Do not commit the generated secret.
+
+Configure the frontend API base URL using the frontend
+environment configuration.
+
+Start PostgreSQL, backend and frontend using the local
+development instructions.
+
+Open:
+
+    http://localhost:3000/login
+
+### Development Accounts
+
+| Role | Email |
+|---|---|
+| Platform Administrator | admin@worksphere.example |
+| Organization Owner | owner@seed-alpha.example |
+| Project Manager | manager@seed-alpha.example |
+| Team Member | member@seed-alpha.example |
+| Auditor | auditor@seed-alpha.example |
+
+Use the password configured during local database seeding.
+
+Changing the seed environment password does not
+automatically update existing user password hashes.
+
+### Verification Summary
+
+| Category | Passed |
+|---|---:|
+| Backend unit and API tests | 1230 |
+| PostgreSQL integration tests | 513 |
+| Frontend tests | 320 |
+| Total automated tests | 2063 |
+
+Manual browser verification: 13 of 13 reported checks
+passed before the final session identity hardening.
+
+Post-hardening browser verification remains pending.
+
+### Authentication Documentation
+
+- [Authentication](docs/authentication.md)
+- [Authorization](docs/authorization.md)
+- [Authentication Security](docs/auth-security.md)
+- [Authentication Testing](docs/auth-testing.md)
+- [Frontend Testing](docs/frontend-testing.md)
+
+### Implementation Boundaries
+
+Authentication and authorization foundations are
+implemented and tested locally.
+
+Complete business REST APIs, production transaction
+authorization, automated end-to-end testing, distributed
+rate limiting and production deployment remain pending.
+
+WorkSphere is not yet production-ready.

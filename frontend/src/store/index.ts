@@ -1,9 +1,25 @@
-
 import { configureStore } from "@reduxjs/toolkit";
 
-export const store = configureStore({
-  reducer: {},
-});
+import authReducer from "@/features/auth/auth.slice";
 
-export type RootState = ReturnType<typeof store.getState>;
-export type AppDispatch = typeof store.dispatch;
+import organizationReducer from "@/features/auth/organization.slice";
+
+export function makeStore() {
+  return configureStore({
+    reducer: {
+      auth: authReducer,
+      organization: organizationReducer,
+    },
+
+    devTools: false,
+  });
+}
+
+export type AppStore =
+  ReturnType<typeof makeStore>;
+
+export type RootState =
+  ReturnType<AppStore["getState"]>;
+
+export type AppDispatch =
+  AppStore["dispatch"];

@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import cookieParser from "cookie-parser";
 
 import { env } from "./config/env";
 import apiRoutes from "./routes";
@@ -11,6 +12,13 @@ const app = express();
 
 // Disable Express framework identification
 app.disable("x-powered-by");
+
+// Prevent caching of authentication responses
+app.use("/api/v1/auth", (_req, res, next) => {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Pragma", "no-cache");
+  next();
+});
 
 // Security headers
 app.use(helmet());
@@ -32,6 +40,9 @@ app.use(
     limit: "1mb",
   })
 );
+
+// Cookie parser
+app.use(cookieParser());
 
 // Versioned API routes
 app.use("/api/v1", apiRoutes);

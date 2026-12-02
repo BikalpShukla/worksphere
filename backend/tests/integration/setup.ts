@@ -1,6 +1,9 @@
-
 import dotenv from "dotenv";
 import path from "node:path";
+
+// ==========================================
+// WorkSphere Integration Test Environment
+// ==========================================
 
 // Read the dedicated integration environment
 const result = dotenv.config({
@@ -31,6 +34,10 @@ if (!databaseUrl) {
   );
 }
 
+// ==========================================
+// Database isolation
+// ==========================================
+
 const parsedUrl = new URL(databaseUrl);
 
 // Reject unsafe database targets
@@ -47,11 +54,52 @@ if (
   );
 }
 
-// Enforce test environment
+// ==========================================
+// Authentication isolation
+// ==========================================
+
+const expectedTestSecret =
+  "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+const expectedAuthConfig = {
+  JWT_ACCESS_SECRET: expectedTestSecret,
+  JWT_ACCESS_TTL_SECONDS: "900",
+  JWT_ISSUER: "worksphere-test-backend",
+  JWT_AUDIENCE: "worksphere-test-api",
+  REFRESH_TOKEN_TTL_SECONDS: "604800",
+  AUTH_COOKIE_NAME: "worksphere_test_refresh_token",
+  AUTH_RATE_LIMIT_WINDOW_MS: "900000",
+  AUTH_RATE_LIMIT_MAX: "10",
+};
+
+// Validate authentication configuration directly
+// from the dedicated integration environment file.
+for (const [key, expectedValue] of Object.entries(
+  expectedAuthConfig
+)) {
+  if (result.parsed[key] !== expectedValue) {
+    throw new Error(
+      `Unsafe or invalid integration authentication configuration: ${key}`
+    );
+  }
+}
+
+// ==========================================
+// Enforce isolated test configuration
+// ==========================================
+
 process.env.NODE_ENV = "test";
 
 process.env.DATABASE_URL = databaseUrl;
 
+// Override inherited authentication variables
+for (const [key, value] of Object.entries(
+  expectedAuthConfig
+)) {
+  process.env[key] = value;
+}
+
+// Prevent accidental database seeding
 process.env.ALLOW_DATABASE_SEED = "false";
 
 delete process.env.SEED_PASSWORD;

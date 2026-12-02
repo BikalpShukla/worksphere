@@ -1,11 +1,12 @@
-
 # WorkSphere Frontend Testing Report
 
 ## 1. Overview
 
-This document describes the frontend testing infrastructure,
-test coverage, verification results, and current limitations
-of the WorkSphere platform.
+This document describes frontend testing infrastructure,
+automated verification, authentication regression tests
+and current limitations.
+
+Verification date: 2 December 2026.
 
 ## 2. Testing Stack
 
@@ -18,133 +19,159 @@ of the WorkSphere platform.
 - TypeScript
 - ESLint
 
-## 3. Test Categories
+## 3. Test Inventory
 
-- Unit testing
-- Component integration testing
-- Input validation testing
-- Form submission testing
-- Failure-path testing
-- Accessibility testing
-- Keyboard navigation testing
-- Role-specific layout testing
-
-## 4. Test Results
-
-| Module | Total | Passed | Failed |
-|---|---:|---:|---:|
-| Input | 5 | 5 | 0 |
-| Button | 6 | 6 | 0 |
-| FormField | 6 | 6 | 0 |
-| LoginForm | 7 | 7 | 0 |
-| RoleLayout | 8 | 8 | 0 |
-| Authentication Schema | 8 | 8 | 0 |
-| Total | 40 | 40 | 0 |
-
-Test files: 6
-Test pass rate: 100%
-
-## 5. Code Coverage
-
-| Metric | Coverage |
+| Module | Passed |
 |---|---:|
-| Statements | 100% |
-| Branches | 100% |
-| Functions | 100% |
-| Lines | 100% |
+| Input | 5 |
+| Button | 6 |
+| FormField | 6 |
+| LoginForm | 7 |
+| RoleLayout | 8 |
+| Authentication Schema | 8 |
+| Authentication State | 14 |
+| Organization State | 13 |
+| Role Routing | 14 |
+| Environment Configuration | 12 |
+| API Client | 25 |
+| Authentication Service | 20 |
+| Membership Service | 12 |
+| Authentication Manager | 44 |
+| Authenticated API Client | 39 |
+| AuthGuard | 17 |
+| OrganizationSelector | 17 |
+| SessionControls | 10 |
+| useAuth | 15 |
+| useMemberships | 14 |
+| AuthBootstrap | 4 |
+| Login Page | 10 |
+| Total | 320 |
 
-Coverage applies only to the configured components
-and validation source files.
+Test files: 22.
 
-It does not represent coverage of the entire frontend
-or the complete WorkSphere platform.
+Failed tests: 0.
+
+Test pass rate: 100%.
+
+Latest execution duration: 18.14 seconds.
+
+## 4. Test Categories
+
+- Component rendering.
+- Form validation.
+- Keyboard interaction.
+- Form submission.
+- Authentication state management.
+- Environment validation.
+- API response validation.
+- Authentication service integration.
+- Membership retrieval.
+- Role-specific routing.
+- Protected route behavior.
+- Session restoration.
+- Workspace selection.
+- Logout behavior.
+- Concurrent authentication operations.
+- Refresh-token handling.
+- Cross-account request protection.
+- Failure-path handling.
+
+## 5. Security Regression Coverage
+
+| File | Statements | Branches | Functions | Lines |
+|---|---:|---:|---:|---:|
+| auth.manager.ts | 97.97% | 96.72% | 100% | 97.97% |
+| authenticated-api-client.ts | 100% | 100% | 100% | 100% |
+| Combined | 98.50% | 97.95% | 100% | 98.50% |
+
+The targeted security regression contains 83 tests.
+
+All targeted tests passed.
+
+These percentages do not represent complete frontend
+coverage.
 
 ## 6. Running Tests
 
-Run the following commands from the frontend directory.
+Run from the frontend directory:
 
-Install dependencies:
-
-    npm ci --include=optional
-
-Run automated tests:
-
-    npm run test
-
-Run tests in watch mode:
-
-    npm run test:watch
-
-Generate coverage report:
-
-    npm run test:coverage
-
-Run TypeScript verification:
-
-    npx tsc --noEmit
-
-Run ESLint:
-
-    npm run lint
-
-Generate production build:
-
-    npm run build
+```powershell
+npm ci --include=optional
+npm run test
+npm run test:watch
+npm run test:coverage
+npx tsc --noEmit
+npm run lint
+npm run build
+npm audit
+```
 
 ## 7. Coverage Reports
 
-Coverage reports are generated in:
+Generated coverage directory:
 
     frontend/coverage/
 
-The HTML report is available at:
+HTML report:
 
     frontend/coverage/index.html
 
-Generated coverage files are excluded from Git
-and ESLint.
+Generated coverage files are excluded from Git.
 
-## 8. Verification Results
+## 8. Latest Verification Results
 
-Verification date: 28 November 2026
-
-- Clean dependency installation: Passed
-- Automated tests: 40 passed, 0 failed
-- TypeScript verification: Passed
-- ESLint: Passed
-- Production build: Passed
-- npm audit: 0 reported vulnerabilities
+| Validation | Result |
+|---|---|
+| Automated tests | 320 passed |
+| Targeted security tests | 83 passed |
+| TypeScript | Passed |
+| ESLint | Passed |
+| Production build | Passed |
+| Static page generation | 10 of 10 |
+| npm audit | Zero reported vulnerabilities |
 
 ## 9. Environment and Compatibility
 
-- Operating system: Windows x64
-- Node.js: 22.19.0
-- npm: 11.5.2
+- Operating system: Windows x64.
+- Node.js: 22.19.0.
+- npm: 11.5.2.
+- Next.js: 16.4.6.
+- Build system: Webpack.
 
-The Windows Rolldown native binding is declared
-as an optional dependency to address an npm
-optional dependency installation issue.
+The Windows Rolldown native binding is declared as an
+optional dependency to address an earlier dependency
+installation issue.
 
-Linux and Docker compatibility verification
-is pending.
+Linux and Docker compatibility verification remain
+pending.
 
-## 10. Current Limitations
+## 10. Manual Browser Verification
 
-- Authentication backend integration is pending.
-- Login submission uses a placeholder handler.
-- Submission failure tests use mocked callbacks.
-- Protected routes are not implemented yet.
-- Server-side role authorization is pending.
-- Tenant isolation testing is pending.
-- End-to-end browser testing is pending.
-- Responsive browser testing is pending.
+Thirteen authentication and authorization browser checks
+were reported as passed before the final security
+hardening changes.
 
-## 11. Conclusion
+Detailed results are available in:
 
-The current reusable frontend components,
-login validation, submission failure handling,
-and role-specific layout components have passed
-the implemented automated tests.
+    docs/auth-testing.md
 
-Further integration and security testing will
-be performed as backend services are implemented.
+Post-hardening browser verification remains pending.
+
+## 11. Current Limitations
+
+- Complete business dashboards remain under development.
+- Automated Playwright end-to-end testing is pending.
+- Complete responsive browser testing is pending.
+- Actual cross-account multi-tab verification is pending.
+- Production deployment verification is pending.
+- Some authentication operations are tested using mocks.
+
+## 12. Conclusion
+
+The implemented frontend foundation, authentication
+integration, role-specific navigation and session
+security regression tests have passed the latest
+automated verification.
+
+Further testing will accompany the implementation of
+business modules and production infrastructure.

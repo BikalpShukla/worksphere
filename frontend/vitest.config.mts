@@ -24,19 +24,29 @@ export default defineConfig({
     coverage: {
       provider: "v8",
 
-      reporter: ["text", "html", "json-summary"],
+      reporter: [
+        "text",
+        "html",
+        "json-summary",
+      ],
 
       reportsDirectory: "./coverage",
 
       include: [
         "src/components/**/*.{ts,tsx}",
-        "src/lib/validations/**/*.ts",
+        "src/features/auth/**/*.{ts,tsx}",
+        "src/services/**/*.ts",
+        "src/hooks/**/*.{ts,tsx}",
+        "src/lib/**/*.ts",
+        "src/store/**/*.ts",
+        "src/types/auth.types.ts",
       ],
 
       exclude: [
         "**/*.test.{ts,tsx}",
         "**/*.spec.{ts,tsx}",
         "**/*.d.ts",
+        "src/test/**",
       ],
     },
   },
