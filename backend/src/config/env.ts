@@ -6,14 +6,12 @@ import { z } from "zod";
 // Environment loading
 // ==========================================
 
-// Do not load development secrets during automated tests
 if (process.env.NODE_ENV !== "test") {
   dotenv.config({
     path: path.resolve(__dirname, "../../../.env"),
   });
 }
 
-// Fixed secret reserved exclusively for automated tests
 const TEST_ONLY_JWT_SECRET =
   "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
@@ -23,9 +21,7 @@ const TEST_ONLY_JWT_SECRET =
 
 const envSchema = z
   .object({
-    // ==========================================
     // Application configuration
-    // ==========================================
 
     NODE_ENV: z
       .enum(["development", "test", "production"])
@@ -42,9 +38,7 @@ const envSchema = z
       .url()
       .default("http://localhost:3000"),
 
-    // ==========================================
     // Database configuration
-    // ==========================================
 
     DATABASE_URL: z
       .url()
@@ -93,9 +87,7 @@ const envSchema = z
       .max(60000)
       .default(2000),
 
-    // ==========================================
     // JWT access token configuration
-    // ==========================================
 
     JWT_ACCESS_SECRET: z
       .string()
@@ -123,9 +115,7 @@ const envSchema = z
       .min(1)
       .max(200),
 
-    // ==========================================
     // Refresh token configuration
-    // ==========================================
 
     REFRESH_TOKEN_TTL_SECONDS: z.coerce
       .number()
@@ -144,9 +134,7 @@ const envSchema = z
       })
       .default("worksphere_refresh_token"),
 
-    // ==========================================
     // Authentication rate limiting
-    // ==========================================
 
     AUTH_RATE_LIMIT_WINDOW_MS: z.coerce
       .number()
@@ -161,11 +149,39 @@ const envSchema = z
       .min(1)
       .max(100)
       .default(10),
+
+    // ==========================================
+    // Redis configuration
+    // ==========================================
+
+    REDIS_HOST: z
+      .string()
+      .trim()
+      .min(1)
+      .max(255)
+      .default("127.0.0.1"),
+
+    REDIS_PORT: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(65535)
+      .optional(),
+
+    REDIS_CONNECT_TIMEOUT_MS: z.coerce
+      .number()
+      .int()
+      .min(1000)
+      .max(30000)
+      .default(5000),
+
+    REDIS_PASSWORD: z
+      .string()
+      .min(1)
+      .optional(),
   })
 
-  // ==========================================
   // Cross-field database validation
-  // ==========================================
 
   .refine(
     (config) =>
@@ -178,9 +194,7 @@ const envSchema = z
     }
   )
 
-  // ==========================================
   // Cross-field authentication validation
-  // ==========================================
 
   .refine(
     (config) =>
@@ -204,11 +218,12 @@ if (!result.success) {
     (issue) => ({
       field: issue.path.join("."),
 
-      // Never expose JWT secret values in error logs
       message:
         issue.path[0] === "JWT_ACCESS_SECRET"
           ? "Invalid or unsafe JWT access secret"
-          : issue.message,
+          : issue.path[0] === "REDIS_PASSWORD"
+            ? "Invalid Redis password"
+            : issue.message,
     })
   );
 
@@ -220,5 +235,14 @@ if (!result.success) {
   throw new Error("Environment validation failed");
 }
 
-// Export validated and typed configuration
-export const env = result.data;
+// ==========================================
+// Export validated configuration
+// ==========================================
+
+export const env = {
+  ...result.data,
+
+  REDIS_PORT:
+    result.data.REDIS_PORT ??
+    (result.data.NODE_ENV === "test" ? 6380 : 6381),
+};
