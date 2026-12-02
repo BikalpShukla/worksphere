@@ -1,3 +1,4 @@
+import { FolderKanban } from "lucide-react";
 import { NavigationLink } from "./NavigationLink";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -38,6 +39,15 @@ export default function RoleLayout({
       href: dashboardPath,
       icon: LayoutDashboard,
     },
+    ...(role !== "Platform Administrator"
+      ? [
+          {
+            label: "Projects",
+            href: dashboardPath.replace("/dashboard", "/projects"),
+            icon: FolderKanban,
+          },
+        ]
+      : []),
     ...(role === "Organization Owner"
       ? [
           {
