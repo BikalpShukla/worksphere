@@ -1,4 +1,5 @@
 "use client";
+import { TaskDetails } from "./TaskDetails";
 import { useMemberships } from "@/hooks/useMemberships";
 import { canManageTasks, canMoveTask } from "./task-permissions";
 import { useState } from "react";
@@ -41,6 +42,7 @@ export function TasksPanel({
   const [priority, setPriority] = useState<TaskPriority | "">("");
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
+  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [editor, setEditor] = useState<Task | "create" | null>(null);
   const memberships = useMemberships();
   const membership = memberships.isSuccess
@@ -106,7 +108,16 @@ export function TasksPanel({
           onClose={() => setEditor(null)}
         />
       )}
-      <SectionCard
+      {selectedTaskId && (
+        <TaskDetails
+          key={selectedTaskId}
+          organizationId={organizationId}
+          projectId={projectId}
+          taskId={selectedTaskId}
+          workspace={workspace}
+          onClose={() => setSelectedTaskId(null)}
+        />
+      )}      <SectionCard
         title="Tasks"
         description="Organize work, track progress and manage delivery."
         actions={
@@ -224,6 +235,7 @@ export function TasksPanel({
               canEdit={canManage}
               canMove={canMove}
               pending={update.isPending || Boolean(editor)}
+              onView={task => setSelectedTaskId(task.id)}
               onEdit={setEditor}
               onMove={(task, status) => void move(task, status)}
             />
@@ -236,6 +248,7 @@ export function TasksPanel({
                   canEdit={canManage}
                   canMove={canMove(task)}
                   pending={update.isPending || Boolean(editor)}
+                  onView={task => setSelectedTaskId(task.id)}
                   onEdit={setEditor}
                   onMove={(task, status) => void move(task, status)}
                 />

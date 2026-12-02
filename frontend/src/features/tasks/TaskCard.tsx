@@ -15,6 +15,7 @@ export function TaskCard({
   canEdit,
   canMove = canEdit,
   pending,
+  onView,
   onEdit,
   onMove,
 }: {
@@ -22,6 +23,7 @@ export function TaskCard({
   canEdit: boolean;
   canMove?: boolean;
   pending: boolean;
+  onView?: (task: Task) => void;
   onEdit: (task: Task) => void;
   onMove: (task: Task, status: TaskStatus) => void;
 }) {
@@ -80,6 +82,17 @@ export function TaskCard({
           </button>
           )}
         </div>
+      )}
+      {onView && (
+        <button
+          type="button"
+          className={`${secondaryButtonClass} mt-3 w-full`}
+          disabled={pending}
+          aria-label={`View details of ${task.title}`}
+          onClick={() => onView(task)}
+        >
+          View details
+        </button>
       )}
     </article>
   );

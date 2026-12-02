@@ -1,4 +1,5 @@
 "use client";
+import { ProjectActivityPanel } from "@/features/activity/ActivityPanels";
 import ProjectRealtimeStatus from "@/components/realtime/ProjectRealtimeStatus";
 import { MilestonesPanel } from "@/features/milestones/MilestonesPanel";
 import { ProjectMembersPanel } from "@/features/projects/ProjectMembersPanel";
@@ -100,6 +101,10 @@ function ProjectContent({
         organizationId={organizationId}
         projectId={projectId}
         workspace={workspace}
+      />
+      <ProjectActivityPanel
+        organizationId={organizationId}
+        projectId={projectId}
       />
     </div>
   );

@@ -19,6 +19,7 @@ export function KanbanBoard({
   canEdit,
   canMove = () => canEdit,
   pending,
+  onView,
   onEdit,
   onMove,
 }: {
@@ -26,6 +27,7 @@ export function KanbanBoard({
   canEdit: boolean;
   canMove?: (task: Task) => boolean;
   pending: boolean;
+  onView?: (task: Task) => void;
   onEdit: (task: Task) => void;
   onMove: (task: Task, status: TaskStatus) => void;
 }) {
@@ -102,6 +104,7 @@ export function KanbanBoard({
                       canEdit={canEdit}
                       canMove={canMove(task)}
                       pending={pending}
+                      onView={onView}
                       onEdit={onEdit}
                       onMove={onMove}
                     />
