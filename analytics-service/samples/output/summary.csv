@@ -1,0 +1,2 @@
+organization_id,as_of_date,total_tasks,todo_tasks,in_progress_tasks,in_review_tasks,blocked_tasks,completed_tasks,cancelled_tasks,overdue_tasks,unassigned_tasks,completed_with_deadline,on_time_completed_tasks,total_activity_events,completion_rate,on_time_completion_rate,average_completion_hours
+aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa,2026-12-02,3,1,1,0,0,1,0,1,1,1,1,2,33.33,100.0,51.0

@@ -1,0 +1,19 @@
+{
+  "organization_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "as_of_date": "2026-12-02",
+  "total_tasks": 3,
+  "todo_tasks": 1,
+  "in_progress_tasks": 1,
+  "in_review_tasks": 0,
+  "blocked_tasks": 0,
+  "completed_tasks": 1,
+  "cancelled_tasks": 0,
+  "overdue_tasks": 1,
+  "unassigned_tasks": 1,
+  "completed_with_deadline": 1,
+  "on_time_completed_tasks": 1,
+  "total_activity_events": 2,
+  "completion_rate": 33.33,
+  "on_time_completion_rate": 100.0,
+  "average_completion_hours": 51.0
+}
