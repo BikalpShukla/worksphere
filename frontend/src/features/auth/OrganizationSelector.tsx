@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useEffect } from "react";
 
@@ -167,6 +168,12 @@ export default function OrganizationSelector() {
           </button>
         ))
       )}
+      <Link
+        href="/workspaces"
+        className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-center text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100"
+      >
+        Create or join a workspace
+      </Link>
     </section>
   );
 }

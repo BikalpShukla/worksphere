@@ -1,14 +1,19 @@
+import { NavigationLink } from "./NavigationLink";
 import Link from "next/link";
-
 import type { ReactNode } from "react";
-
+import {
+  LayoutDashboard,
+  Building2,
+  Users,
+  Mail,
+  Layers3,
+} from "lucide-react";
 type UserRole =
   | "Platform Administrator"
   | "Organization Owner"
   | "Project Manager"
   | "Team Member"
   | "Auditor";
-
 const dashboardPaths: Record<UserRole, string> = {
   "Platform Administrator": "/platform/dashboard",
   "Organization Owner": "/organization/dashboard",
@@ -16,59 +21,101 @@ const dashboardPaths: Record<UserRole, string> = {
   "Team Member": "/member/dashboard",
   "Auditor": "/auditor/dashboard",
 };
-
 interface RoleLayoutProps {
   role: UserRole;
   children: ReactNode;
   sessionControls?: ReactNode;
 }
-
 export default function RoleLayout({
   role,
   children,
   sessionControls,
 }: RoleLayoutProps) {
   const dashboardPath = dashboardPaths[role];
-
+  const navigation = [
+    {
+      label: "Dashboard",
+      href: dashboardPath,
+      icon: LayoutDashboard,
+    },
+    ...(role === "Organization Owner"
+      ? [
+          {
+            label: "Organization",
+            href: "/organization/settings",
+            icon: Building2,
+          },
+          {
+            label: "Teams",
+            href: "/organization/teams",
+            icon: Users,
+          },
+          {
+            label: "Invitations",
+            href: "/organization/invitations",
+            icon: Mail,
+          },
+        ]
+      : []),
+  ];
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900">
-      <header className="border-b bg-white px-6 py-4">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
+    <div className="min-h-screen bg-slate-50 text-slate-900 lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <aside className="bg-slate-950 text-slate-300 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+        <div className="border-b border-white/10 px-5 py-6">
           <Link
             href={dashboardPath}
-            className="text-xl font-bold"
+            className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-indigo-400"
           >
-            WorkSphere
-          </Link>
-
-          <span className="text-sm font-medium text-gray-600">
-            {role}
-          </span>
-
-          {sessionControls}
-        </div>
-      </header>
-
-      <nav
-        aria-label="Main navigation"
-        className="border-b bg-white px-6 py-3"
-      >
-        <div className="mx-auto max-w-7xl">
-          <Link
-            href={dashboardPath}
-            className="rounded-md px-3 py-2 text-sm font-medium hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
-            Dashboard
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20"
+            >
+              <Layers3 size={23} />
+            </span>
+            <span className="text-xl font-bold tracking-tight text-white">
+              WorkSphere
+            </span>
           </Link>
         </div>
-      </nav>
+        <nav
+          aria-label="Main navigation"
+          className="flex gap-2 overflow-x-auto px-3 py-4 lg:flex-1 lg:flex-col"
+        >
+          <p className="hidden px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500 lg:block">
+            Workspace
+          </p>
+          {navigation.map(({ label, href, icon: Icon }) => (
+            <NavigationLink key={href} href={href}>
+              <Icon size={18} aria-hidden="true" />
+              {label}
+            </NavigationLink>
+          ))}
+        </nav>
 
-      <main
-        id="main-content"
-        className="mx-auto w-full max-w-7xl p-6"
-      >
-        {children}
-      </main>
+      </aside>
+      <div className="min-w-0">
+        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+          <div className="flex min-h-18 flex-wrap items-center justify-between gap-4 px-5 py-4 lg:px-8">
+            <div>
+              <p className="text-xs font-medium text-slate-500">
+                WorkSphere / Workspace
+              </p>
+              <p className="mt-1 text-sm font-semibold text-slate-800">
+                {role}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {sessionControls}
+            </div>
+          </div>
+        </header>
+        <main
+          id="main-content"
+          className="mx-auto w-full max-w-[1600px] p-5 sm:p-6 lg:p-8"
+        >
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
