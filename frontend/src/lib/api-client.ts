@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 
 import { env } from "@/lib/env";
 
@@ -19,6 +19,7 @@ interface ApiRequestOptions {
   body?: unknown;
   accessToken?: string;
   signal?: AbortSignal;
+  idempotencyKey?: string;
 }
 
 const apiErrorSchema = z.object({
@@ -72,7 +73,13 @@ export async function apiRequest<T>(
     Accept: "application/json",
   });
 
-  if (options.body !== undefined) {
+  const isFormData =
+    typeof FormData !== "undefined" &&
+    options.body instanceof FormData;
+  if (options.idempotencyKey) {
+    headers.set("Idempotency-Key", options.idempotencyKey);
+  }
+  if (options.body !== undefined && !isFormData) {
     headers.set(
       "Content-Type",
       "application/json"
@@ -97,7 +104,7 @@ export async function apiRequest<T>(
       redirect: "error",
 
       ...(options.body !== undefined
-        ? { body: JSON.stringify(options.body) }
+        ? { body: isFormData ? options.body as FormData : JSON.stringify(options.body) }
         : {}),
 
       ...(options.signal
@@ -119,7 +126,7 @@ export async function apiRequest<T>(
   let payload: unknown;
 
   try {
-    payload = await response.json();
+    payload = response.status === 204 ? undefined : await response.json();
   } catch {
     throw new ApiError(
       "Invalid server response",

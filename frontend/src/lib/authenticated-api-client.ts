@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 
 import type { AppStore } from "@/store";
 
@@ -16,6 +16,7 @@ interface AuthenticatedRequestOptions {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
   signal?: AbortSignal;
+  idempotencyKey?: string;
 }
 
 export async function authenticatedRequest<T>(
