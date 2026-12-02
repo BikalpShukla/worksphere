@@ -66,3 +66,11 @@ Organization scope validation does not replace caller authentication or authoriz
 - The benchmark measures Python-tracked memory, not total process memory.
 - The input contract requires projected task and activity fields.
 - Reports contain organization data and must be stored in an access-controlled location.
+## FastAPI Analytics Service
+
+The package includes an independently deployable
+FastAPI analytics microservice.
+
+See [Analytics API documentation](../docs/analytics-api.md)
+for configuration, endpoints, security, testing,
+benchmarking and Docker deployment.
