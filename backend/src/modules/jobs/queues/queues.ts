@@ -1,3 +1,6 @@
+﻿import type {
+  InvitationEmailJobData,
+} from "../processors/invitation-email.processor";
 import { Queue } from "bullmq";
 
 import {
@@ -27,12 +30,12 @@ export function createQueues() {
   // Notification queue
 
   const notifications = new Queue<
-    NotificationJobData,
+    NotificationJobData | InvitationEmailJobData,
     unknown,
-    "send-notification",
-    NotificationJobData,
+    "send-notification" | "send-invitation-email",
+    NotificationJobData | InvitationEmailJobData,
     unknown,
-    "send-notification"
+    "send-notification" | "send-invitation-email"
   >(
     QUEUE_NAMES.NOTIFICATIONS,
     options

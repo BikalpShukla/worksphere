@@ -1,4 +1,4 @@
-// ==========================================
+﻿// ==========================================
 // WorkSphere Automated Test Environment
 // ==========================================
 
@@ -68,4 +68,10 @@ delete process.env.POSTGRES_PASSWORD;
 delete process.env.POSTGRES_HOST;
 delete process.env.POSTGRES_PORT;
 delete process.env.SEED_PASSWORD;
+// ==========================================
+// Redis test configuration
+// ==========================================
+process.env.REDIS_HOST = "127.0.0.1";
+process.env.REDIS_PORT = "6380";
+process.env.REDIS_CONNECT_TIMEOUT_MS = "5000";
 export {};

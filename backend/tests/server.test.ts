@@ -1,5 +1,4 @@
-
-import {
+﻿import {
   describe,
   it,
   expect,
@@ -16,6 +15,8 @@ const mocks = vi.hoisted(() => ({
   app: vi.fn(),
   connectDatabase: vi.fn(),
   disconnectDatabase: vi.fn(),
+  realtimeStart: vi.fn(),
+  realtimeClose: vi.fn(),
   listening: false,
 }));
 
@@ -39,6 +40,12 @@ vi.mock("../src/config/database", () => ({
   disconnectDatabase: mocks.disconnectDatabase,
 }));
 
+vi.mock("../src/modules/realtime/services/realtime.service", () => ({
+  createRealtimeServer: vi.fn(() => ({
+    start: mocks.realtimeStart,
+    close: mocks.realtimeClose,
+  })),
+}));
 describe("WorkSphere Server Lifecycle Tests", () => {
   const signalHandlers = new Map<string, () => void>();
 
@@ -60,6 +67,22 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
     mocks.connectDatabase.mockResolvedValue(undefined);
     mocks.disconnectDatabase.mockResolvedValue(undefined);
+    mocks.realtimeStart.mockResolvedValue(undefined);
+    mocks.realtimeClose.mockImplementation(
+      () => new Promise<void>((resolve, reject) => {
+        if (mocks.listen.mock.calls.length === 0) {
+          resolve();
+          return;
+        }
+        mocks.close((error?: NodeJS.ErrnoException) => {
+          if (error && error.code !== "ERR_SERVER_NOT_RUNNING") {
+            reject(error);
+            return;
+          }
+          resolve();
+        });
+      })
+    );
 
     mocks.createServer.mockReturnValue({
       listen: mocks.listen,
@@ -223,12 +246,13 @@ describe("WorkSphere Server Lifecycle Tests", () => {
     serverErrorHandler(
       new Error("Port already in use")
     );
+    await flushAsync();
+    closeHandler();
 
     await flushAsync();
 
     expect(console.error).toHaveBeenCalledWith(
-      "HTTP server error:",
-      "Port already in use"
+      "HTTP server error."
     );
 
     expect(
@@ -258,12 +282,14 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
       signalHandlers.get(signal)!();
 
+      await flushAsync();
       expect(mocks.close).toHaveBeenCalledTimes(1);
 
       expect(console.log).toHaveBeenCalledWith(
         `${signal} received. Shutting down server...`
       );
 
+      await flushAsync();
       closeHandler();
       await flushAsync();
     }
@@ -276,8 +302,10 @@ describe("WorkSphere Server Lifecycle Tests", () => {
     signalHandlers.get("SIGINT")!();
     signalHandlers.get("SIGTERM")!();
 
+    await flushAsync();
     expect(mocks.close).toHaveBeenCalledTimes(1);
 
+    await flushAsync();
     closeHandler();
     await flushAsync();
 
@@ -296,12 +324,14 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
     signalHandlers.get("SIGINT")!();
 
+    await flushAsync();
     expect(mocks.close).toHaveBeenCalledTimes(1);
 
     expect(
       mocks.disconnectDatabase
     ).not.toHaveBeenCalled();
 
+    await flushAsync();
     closeHandler();
     await flushAsync();
 
@@ -316,6 +346,7 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
     signalHandlers.get("SIGINT")!();
 
+    await flushAsync();
     closeHandler();
     await flushAsync();
 
@@ -337,6 +368,9 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
     signalHandlers.get("SIGINT")!();
 
+    await flushAsync();
+    expect(mocks.close).toHaveBeenCalledTimes(1);
+
     closeHandler(
       new Error("Unable to close server")
     );
@@ -344,7 +378,7 @@ describe("WorkSphere Server Lifecycle Tests", () => {
     await flushAsync();
 
     expect(console.error).toHaveBeenCalledWith(
-      "HTTP server shutdown failed."
+      "Realtime server shutdown failed."
     );
 
     expect(
@@ -365,6 +399,7 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
     signalHandlers.get("SIGINT")!();
 
+    await flushAsync();
     closeHandler();
     await flushAsync();
 
@@ -409,6 +444,7 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
     signalHandlers.get("SIGINT")!();
 
+    await flushAsync();
     closeHandler();
     await flushAsync();
 
@@ -570,6 +606,7 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
     signalHandlers.get("SIGTERM")!();
 
+    await flushAsync();
     expect(mocks.close).toHaveBeenCalledTimes(1);
 
     listenCallback();
@@ -578,6 +615,7 @@ describe("WorkSphere Server Lifecycle Tests", () => {
       "WorkSphere API running on port 5000"
     );
 
+    await flushAsync();
     closeHandler();
     await flushAsync();
 
@@ -601,6 +639,7 @@ describe("WorkSphere Server Lifecycle Tests", () => {
       }
     );
 
+    await flushAsync();
     closeHandler(error);
     await flushAsync();
 
@@ -621,6 +660,7 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
     signalHandlers.get("SIGTERM")!();
 
+    await flushAsync();
     closeHandler();
     await flushAsync();
 
@@ -671,12 +711,14 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
     signalHandlers.get("SIGTERM")!();
 
+    await flushAsync();
     expect(mocks.close).toHaveBeenCalledTimes(1);
 
     await vi.advanceTimersByTimeAsync(10000);
 
     expect(process.exit).toHaveBeenCalledWith(1);
 
+    await flushAsync();
     closeHandler();
     await flushAsync();
 
@@ -695,11 +737,12 @@ describe("WorkSphere Server Lifecycle Tests", () => {
       { code: "ERR_UNEXPECTED_SHUTDOWN" }
     );
 
+    await flushAsync();
     closeHandler(error);
     await flushAsync();
 
     expect(console.error).toHaveBeenCalledWith(
-      "HTTP server shutdown failed."
+      "Realtime server shutdown failed."
     );
 
     expect(mocks.disconnectDatabase).toHaveBeenCalledTimes(1);
@@ -721,6 +764,7 @@ describe("WorkSphere Server Lifecycle Tests", () => {
 
     signalHandlers.get("SIGTERM")!();
 
+    await flushAsync();
     closeHandler();
     await flushAsync();
 
@@ -749,13 +793,14 @@ describe("WorkSphere Server Lifecycle Tests", () => {
     );
 
     expect(console.error).toHaveBeenCalledWith(
-      "HTTP server error:",
-      "Unexpected HTTP server failure"
+      "HTTP server error."
     );
 
+    await flushAsync();
     expect(mocks.close).toHaveBeenCalledTimes(1);
     expect(mocks.disconnectDatabase).not.toHaveBeenCalled();
 
+    await flushAsync();
     closeHandler();
     await flushAsync();
 

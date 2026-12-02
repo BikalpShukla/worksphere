@@ -1,5 +1,5 @@
+﻿import { createServer } from "node:http";
 
-import { createServer } from "node:http";
 import app from "./app";
 import { env } from "./config/env";
 
@@ -8,33 +8,58 @@ import {
   disconnectDatabase,
 } from "./config/database";
 
+import {
+  createRealtimeServer,
+} from "./modules/realtime/services/realtime.service";
+
+// ==========================================
+// HTTP and Realtime Server
+// ==========================================
+
 const server = createServer(app);
 
+const realtime = createRealtimeServer(server);
+
 const SHUTDOWN_TIMEOUT_MS = 10000;
+const STARTUP_TIMEOUT_MS = 20000;
 
 let isShuttingDown = false;
-let isDatabaseStarting = true;
-let hasListenStarted = false;
 let shutdownTimedOut = false;
 
-let databaseStartup: Promise<void>;
+let startup: Promise<void>;
+let startupTimeout: ReturnType<typeof setTimeout> | undefined;
+
+// ==========================================
+// Application Initialization
+// ==========================================
+
+async function initialize(): Promise<void> {
+  await connectDatabase();
+
+  if (isShuttingDown) {
+    return;
+  }
+
+  await realtime.start();
+}
 
 // ==========================================
 // Application Startup
 // ==========================================
 
 async function startServer(): Promise<void> {
+  startupTimeout = setTimeout(() => {
+    console.error("Application startup timed out.");
+
+    void shutdown("Startup timeout", 1);
+  }, STARTUP_TIMEOUT_MS);
+
   try {
-    await databaseStartup;
+    await startup;
 
-    isDatabaseStarting = false;
-
-    // Prevent HTTP startup after shutdown is requested
     if (isShuttingDown) {
       return;
     }
-
-    hasListenStarted = true;
 
     server.listen(env.PORT, () => {
       if (isShuttingDown) {
@@ -52,13 +77,15 @@ async function startServer(): Promise<void> {
       console.log(
         `Server URL: http://localhost:${env.PORT}`
       );
+
+      console.log("Socket.IO server ready.");
     });
   } catch {
-    isDatabaseStarting = false;
-
     console.error("Application startup failed.");
 
     await shutdown("Startup failure", 1);
+  } finally {
+    clearTimeout(startupTimeout);
   }
 }
 
@@ -76,12 +103,13 @@ async function shutdown(
   }
 
   isShuttingDown = true;
+  clearTimeout(startupTimeout);
 
   console.log(
     `${signal} received. Shutting down server...`
   );
 
-  // Start the deadline immediately
+  // Enforce shutdown deadline
   const timeout = setTimeout(() => {
     shutdownTimedOut = true;
 
@@ -92,47 +120,26 @@ async function shutdown(
 
   let finalExitCode = exitCode;
 
-  // Wait for pending database initialization
-  if (isDatabaseStarting) {
-    try {
-      await databaseStartup;
-    } catch {
-      finalExitCode = 1;
-    }
+  // Wait for application initialization
+  try {
+    await startup;
+  } catch {
+    finalExitCode = 1;
   }
 
   if (shutdownTimedOut) {
     return;
   }
 
-  // Stop accepting HTTP requests
+  // Close Socket.IO, Redis subscriber and HTTP server
   try {
-    if (hasListenStarted) {
-      await new Promise<void>((resolve, reject) => {
-        server.close((error) => {
-          if (error) {
-            if (
-              "code" in error &&
-              error.code === "ERR_SERVER_NOT_RUNNING"
-            ) {
-              resolve();
-              return;
-            }
+    await realtime.close();
 
-            reject(error);
-            return;
-          }
-
-          resolve();
-        });
-      });
-
-      console.log(
-        "HTTP server closed successfully."
-      );
-    }
+    console.log(
+      "HTTP server closed successfully."
+    );
   } catch {
-    console.error("HTTP server shutdown failed.");
+    console.error("Realtime server shutdown failed.");
 
     finalExitCode = 1;
   }
@@ -161,16 +168,8 @@ async function shutdown(
 // HTTP Server Error Handling
 // ==========================================
 
-server.on("error", (error: Error) => {
-  console.error(
-    "HTTP server error:",
-    error.message
-  );
-
-  // A failed listen operation has no active server
-  if (!server.listening) {
-    hasListenStarted = false;
-  }
+server.on("error", () => {
+  console.error("HTTP server error.");
 
   void shutdown("HTTP server failure", 1);
 });
@@ -191,8 +190,6 @@ process.on("SIGTERM", () => {
 // Initialize Application
 // ==========================================
 
-databaseStartup = Promise.resolve().then(
-  connectDatabase
-);
+startup = Promise.resolve().then(initialize);
 
 void startServer();

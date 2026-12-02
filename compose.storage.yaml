@@ -1,0 +1,36 @@
+﻿name: worksphere-storage
+services:
+  seaweedfs:
+    image: chrislusf/seaweedfs@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d
+    restart: unless-stopped
+    command:
+      - server
+      - -dir=/data
+      - -master.dir=/data
+      - -ip=seaweedfs
+      - -ip.bind=0.0.0.0
+      - -master.telemetry=false
+      - -master.volumeSizeLimitMB=1024
+      - -volume.max=2
+      - -volume.fileSizeLimitMB=20
+      - -filer
+      - -s3
+      - -s3.port=8333
+      - -s3.config=/etc/seaweedfs/s3.json
+      - -s3.autoCreateBucket=false
+      - -s3.iam=false
+      - -s3.concurrentFileUploadLimit=5
+      - -s3.concurrentUploadLimitMB=50
+      - -s3.readerCacheSizeMB=64
+    ports:
+      - "127.0.0.1:9000:8333"
+    volumes:
+      - seaweedfs_data:/data
+      - ./.seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro
+    mem_limit: 512m
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+volumes:
+  seaweedfs_data:

@@ -1,4 +1,4 @@
-import {
+﻿import {
   describe,
   it,
   expect,
@@ -260,6 +260,9 @@ describe("WorkSphere Test Environment Isolation", () => {
     const { env } = await import("../src/config/env");
 
     expect(env).toEqual({
+      REDIS_HOST: "127.0.0.1",
+      REDIS_PORT: 6380,
+      REDIS_CONNECT_TIMEOUT_MS: 5000,
       NODE_ENV: "test",
       PORT: 5000,
       CORS_ORIGIN: "http://localhost:3000",

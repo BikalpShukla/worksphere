@@ -22,3 +22,6 @@ __pycache__/
 
 # Test coverage reports
 coverage/
+/.seaweedfs-s3.json
+
+/backend-review.txt

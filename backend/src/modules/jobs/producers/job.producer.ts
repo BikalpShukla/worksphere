@@ -1,21 +1,23 @@
-import { createHash } from "node:crypto";
-
+﻿import { createHash } from "node:crypto";
 import type {
   WorkSphereQueues,
 } from "../queues/queues";
-
 import {
   notificationJobSchema,
   reminderJobSchema,
   analyticsJobSchema,
 } from "../types/job.types";
-
 import type {
   NotificationJobData,
   ReminderJobData,
   AnalyticsJobData,
 } from "../types/job.types";
-
+import {
+  invitationEmailJobSchema,
+} from "../processors/invitation-email.processor";
+import type {
+  InvitationEmailJobData,
+} from "../processors/invitation-email.processor";
 function createJobId(
   operation: string,
   ...parts: string[]
@@ -23,10 +25,8 @@ function createJobId(
   const hash = createHash("sha256")
     .update(JSON.stringify(parts))
     .digest("hex");
-
   return `${operation}-${hash}`;
 }
-
 export function createJobProducer(
   queues: WorkSphereQueues
 ) {
@@ -34,7 +34,6 @@ export function createJobProducer(
     input: NotificationJobData
   ) {
     const data = notificationJobSchema.parse(input);
-
     return queues.notifications.add(
       "send-notification",
       data,
@@ -47,17 +46,31 @@ export function createJobProducer(
       }
     );
   }
-
+  async function enqueueInvitationEmail(
+    input: InvitationEmailJobData
+  ) {
+    const data = invitationEmailJobSchema.parse(input);
+    return queues.notifications.add(
+      "send-invitation-email",
+      data,
+      {
+        jobId: createJobId(
+          "invitation-email",
+          data.organizationId,
+          data.invitationId,
+          data.outboxEventId
+        ),
+      }
+    );
+  }
   async function enqueueReminder(
     input: ReminderJobData
   ) {
     const data = reminderJobSchema.parse(input);
-
     const delay = Math.max(
       0,
       Date.parse(data.scheduledAt) - Date.now()
     );
-
     return queues.reminders.add(
       "task-reminder",
       data,
@@ -69,17 +82,14 @@ export function createJobProducer(
           String(data.taskVersion),
           data.scheduledAt
         ),
-
         delay,
       }
     );
   }
-
   async function enqueueAnalytics(
     input: AnalyticsJobData
   ) {
     const data = analyticsJobSchema.parse(input);
-
     return queues.analytics.add(
       "refresh-project-analytics",
       data,
@@ -93,13 +103,12 @@ export function createJobProducer(
       }
     );
   }
-
   return {
     enqueueNotification,
+    enqueueInvitationEmail,
     enqueueReminder,
     enqueueAnalytics,
   };
 }
-
 export type JobProducer =
   ReturnType<typeof createJobProducer>;
