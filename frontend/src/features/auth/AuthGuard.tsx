@@ -141,7 +141,7 @@ export default function AuthGuard(
     return <>{props.children}</>;
   }
 
-  if (isPending || isFetching) {
+  if (isPending || (isFetching && !selectedMembership)) {
     return (
       <main className="flex min-h-screen items-center justify-center">
         <p role="status">

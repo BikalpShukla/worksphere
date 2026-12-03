@@ -104,7 +104,7 @@ function ProjectContent({
         projectId={projectId}
         workspace={workspace}
       />
-            {(workspace === "organization" || workspace === "manager") && (
+            {(workspace === "organization" || workspace === "manager" || workspace === "auditor") && (
         <WorkflowsPanel
           organizationId={organizationId}
           projectId={projectId}

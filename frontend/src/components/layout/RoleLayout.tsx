@@ -1,3 +1,5 @@
+import { canReadAuditLogs } from "@/features/audit/audit-permissions";
+import { ShieldCheck } from "lucide-react";
 import { canReadNotifications } from "@/features/notifications/notification-permissions";
 import { FolderKanban, Bell } from "lucide-react";
 import { WorkspaceNotificationIndicator } from "@/features/notifications/WorkspaceNotificationIndicator";
@@ -59,6 +61,15 @@ export default function RoleLayout({
                 },
               ]
             : []),
+        ]
+      : []),
+    ...(canReadAuditLogs(workspace)
+      ? [
+          {
+            label: "Audit logs",
+            href: `/${workspace}/audit-logs`,
+            icon: ShieldCheck,
+          },
         ]
       : []),
     ...(role === "Organization Owner"
