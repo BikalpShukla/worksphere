@@ -1,4 +1,5 @@
 "use client";
+import { AnalyticsPanel } from "@/features/analytics/AnalyticsPanel";
 import { WorkflowsPanel } from "@/features/workflows/WorkflowsPanel";
 import { ProjectActivityPanel } from "@/features/activity/ActivityPanels";
 import ProjectRealtimeStatus from "@/components/realtime/ProjectRealtimeStatus";
@@ -109,7 +110,12 @@ function ProjectContent({
           projectId={projectId}
           workspace={workspace}
         />
-      )}<ProjectActivityPanel
+      )}      <AnalyticsPanel
+        organizationId={organizationId}
+        projectId={projectId}
+        workspace={workspace}
+      />
+      <ProjectActivityPanel
         organizationId={organizationId}
         projectId={projectId}
       />

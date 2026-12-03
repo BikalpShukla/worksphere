@@ -1,4 +1,4 @@
-﻿import { render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NotificationIndicator } from "./NotificationIndicator";
 const mocks = vi.hoisted(() => ({
@@ -24,7 +24,7 @@ describe("NotificationIndicator", () => {
     );
     expect(mocks.useUnreadCount).toHaveBeenCalledWith(organizationId);
   });
-  it.each(["organization", "manager", "member", "auditor"])(
+  it.each(["organization", "manager", "member"])(
     "links to the %s notification center",
     workspace => {
       render(

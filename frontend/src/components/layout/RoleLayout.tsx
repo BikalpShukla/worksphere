@@ -1,3 +1,4 @@
+import { canReadNotifications } from "@/features/notifications/notification-permissions";
 import { FolderKanban, Bell } from "lucide-react";
 import { WorkspaceNotificationIndicator } from "@/features/notifications/WorkspaceNotificationIndicator";
 import { NavigationLink } from "./NavigationLink";
@@ -34,6 +35,8 @@ export default function RoleLayout({
   sessionControls,
 }: RoleLayoutProps) {
   const dashboardPath = dashboardPaths[role];
+  const workspace = dashboardPath.split("/")[1];
+  const showNotifications = canReadNotifications(workspace);
   const navigation = [
     {
       label: "Dashboard",
@@ -47,11 +50,15 @@ export default function RoleLayout({
             href: dashboardPath.replace("/dashboard", "/projects"),
             icon: FolderKanban,
           },
-          {
-            label: "Notifications",
-            href: dashboardPath.replace("/dashboard", "/notifications"),
-            icon: Bell,
-          },
+          ...(showNotifications
+            ? [
+                {
+                  label: "Notifications",
+                  href: dashboardPath.replace("/dashboard", "/notifications"),
+                  icon: Bell,
+                },
+              ]
+            : []),
         ]
       : []),
     ...(role === "Organization Owner"
@@ -121,9 +128,9 @@ export default function RoleLayout({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              {role !== "Platform Administrator" && (
+              {showNotifications && (
                 <WorkspaceNotificationIndicator
-                  workspace={dashboardPath.split("/")[1]}
+                  workspace={workspace}
                 />
               )}
               {sessionControls}

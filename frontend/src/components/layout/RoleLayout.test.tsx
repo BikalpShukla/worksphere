@@ -111,5 +111,56 @@ describe("RoleLayout Component", () => {
   });
 });
 vi.mock("@/features/notifications/WorkspaceNotificationIndicator", () => ({
-  WorkspaceNotificationIndicator: () => null,
+  WorkspaceNotificationIndicator: () => <span data-testid="notification-indicator" />,
 }));
+describe("RoleLayout notification permissions", () => {
+  it.each([
+    ["Organization Owner", "/organization/notifications"],
+    ["Project Manager", "/manager/notifications"],
+    ["Team Member", "/member/notifications"],
+  ] as const)(
+    "shows notifications for %s",
+    (role, href) => {
+      render(
+        <RoleLayout role={role}>
+          <div>Content</div>
+        </RoleLayout>
+      );
+      expect(
+        screen.getByRole("link", { name: "Notifications" })
+      ).toHaveAttribute("href", href);
+      expect(
+        screen.getByTestId("notification-indicator")
+      ).toBeInTheDocument();
+    }
+  );
+  it.each([
+    "Auditor",
+    "Platform Administrator",
+  ] as const)(
+    "hides notifications for %s",
+    role => {
+      render(
+        <RoleLayout role={role}>
+          <div>Content</div>
+        </RoleLayout>
+      );
+      expect(
+        screen.queryByRole("link", { name: "Notifications" })
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId("notification-indicator")
+      ).not.toBeInTheDocument();
+    }
+  );
+  it("preserves Auditor project navigation", () => {
+    render(
+      <RoleLayout role="Auditor">
+        <div>Content</div>
+      </RoleLayout>
+    );
+    expect(
+      screen.getByRole("link", { name: "Projects" })
+    ).toHaveAttribute("href", "/auditor/projects");
+  });
+});
