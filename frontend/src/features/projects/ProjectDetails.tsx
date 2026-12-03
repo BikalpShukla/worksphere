@@ -1,4 +1,5 @@
 "use client";
+import { WorkflowsPanel } from "@/features/workflows/WorkflowsPanel";
 import { ProjectActivityPanel } from "@/features/activity/ActivityPanels";
 import ProjectRealtimeStatus from "@/components/realtime/ProjectRealtimeStatus";
 import { MilestonesPanel } from "@/features/milestones/MilestonesPanel";
@@ -102,7 +103,13 @@ function ProjectContent({
         projectId={projectId}
         workspace={workspace}
       />
-      <ProjectActivityPanel
+            {(workspace === "organization" || workspace === "manager") && (
+        <WorkflowsPanel
+          organizationId={organizationId}
+          projectId={projectId}
+          workspace={workspace}
+        />
+      )}<ProjectActivityPanel
         organizationId={organizationId}
         projectId={projectId}
       />

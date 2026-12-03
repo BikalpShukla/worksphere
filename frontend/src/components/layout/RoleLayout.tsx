@@ -1,4 +1,5 @@
-import { FolderKanban } from "lucide-react";
+import { FolderKanban, Bell } from "lucide-react";
+import { WorkspaceNotificationIndicator } from "@/features/notifications/WorkspaceNotificationIndicator";
 import { NavigationLink } from "./NavigationLink";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -45,6 +46,11 @@ export default function RoleLayout({
             label: "Projects",
             href: dashboardPath.replace("/dashboard", "/projects"),
             icon: FolderKanban,
+          },
+          {
+            label: "Notifications",
+            href: dashboardPath.replace("/dashboard", "/notifications"),
+            icon: Bell,
           },
         ]
       : []),
@@ -115,6 +121,11 @@ export default function RoleLayout({
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
+              {role !== "Platform Administrator" && (
+                <WorkspaceNotificationIndicator
+                  workspace={dashboardPath.split("/")[1]}
+                />
+              )}
               {sessionControls}
             </div>
           </div>
