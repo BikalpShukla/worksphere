@@ -1,4 +1,10 @@
 import { Router } from "express";
+import {
+  requestEmailVerificationController,
+  verifyEmailController,
+} from "../controllers/email-verification.controller";
+
+import { registerController } from "../controllers/registration.controller";
 
 import {
   loginController,
@@ -25,6 +31,30 @@ const router = Router();
 // Public authentication routes
 // ==========================================
 
+router.post(
+  "/request-verification",
+  authOriginMiddleware,
+  authRateLimiter,
+  requestEmailVerificationController
+);
+router.post(
+  "/resend-verification",
+  authOriginMiddleware,
+  authRateLimiter,
+  requestEmailVerificationController
+);
+router.post(
+  "/verify-email",
+  authOriginMiddleware,
+  authRateLimiter,
+  verifyEmailController
+);
+router.post(
+  "/register",
+  authOriginMiddleware,
+  authRateLimiter,
+  registerController
+);
 router.post(
   "/login",
   authOriginMiddleware,

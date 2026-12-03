@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { useProjectAnalytics } from "@/hooks/useProjectAnalytics";
 import { useProjectMembers } from "@/hooks/useProjectMembers";
@@ -196,7 +196,7 @@ function AnalyticsContent({
           <div
             role="group"
             aria-label="Analytics reports"
-            className="flex flex-wrap gap-2"
+            className="ws-analytics-tabs flex flex-wrap gap-2"
           >
             {reports.map(item => (
               <button

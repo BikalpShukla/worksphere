@@ -1,0 +1,66 @@
+﻿.ws-management-page {
+  min-width: 0;
+}
+.ws-management-page article,
+.ws-workflow-card {
+  min-width: 0;
+  border: 1px solid var(--ws-border);
+  border-radius: 16px;
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-sm);
+  transition: border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+.ws-management-page article:hover,
+.ws-workflow-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: var(--ws-shadow-md);
+}
+.ws-management-page h3,
+.ws-workflow-card h3 {
+  color: var(--ws-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ws-management-page input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.ws-management-page select,
+.ws-management-page textarea {
+  min-height: 44px;
+  border-radius: 10px;
+}
+.ws-management-page textarea {
+  resize: vertical;
+}
+.ws-management-page input:focus,
+.ws-management-page textarea:focus,
+.ws-management-page select:focus {
+  border-color: var(--ws-primary);
+  box-shadow: 0 0 0 3px rgb(105 65 232 / 10%);
+}
+.ws-management-page button[type="submit"]:not(:disabled) {
+  background: var(--ws-gradient);
+  color: white;
+  border-radius: 10px;
+}
+.ws-management-page button:disabled {
+  cursor: not-allowed;
+}
+.ws-workflow-card dl {
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--ws-background);
+}
+.ws-workflow-card dt {
+  color: var(--ws-text-secondary);
+  font-size: 12px;
+}
+.ws-workflow-card dd {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-management-page article,
+  .ws-workflow-card {
+    transition: none;
+  }
+}

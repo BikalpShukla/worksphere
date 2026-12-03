@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState, type FormEvent } from "react";
 import { MessageSquare } from "lucide-react";
 import {
@@ -136,7 +136,7 @@ export function CommentsPanel({
                   return (
                     <article
                       key={comment.id}
-                      className="rounded-xl border border-slate-200 bg-slate-50 p-4"
+                      className="ws-comment-card"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-sm font-semibold text-slate-800">

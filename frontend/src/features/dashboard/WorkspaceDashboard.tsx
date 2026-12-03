@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 import { useAppSelector } from "@/store/hooks";
-import { PageHeader } from "@/components/dashboard/PageHeader";
+import { DashboardBanner } from "./DashboardBanner";
 import { EmptyState } from "@/components/feedback/EmptyState";
 import { DashboardQuickLinks } from "./DashboardQuickLinks";
 import { ProjectOverview } from "./ProjectOverview";
@@ -89,10 +89,10 @@ function DashboardContent({
   ];
   return (
     <div className="space-y-8">
-      <PageHeader
-        eyebrow="Workspace overview"
+      <DashboardBanner
         title={configuration.title}
         description={configuration.description}
+        workspace={workspace}
       />
       {workspace === "auditor" && (
         <p

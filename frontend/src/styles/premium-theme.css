@@ -1,0 +1,190 @@
+﻿:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ws-primary: #a78bfa;
+  --ws-primary-hover: #c4b5fd;
+  --ws-primary-soft: #30254b;
+  --ws-accent: #a78bfa;
+  --ws-background: #11111c;
+  --ws-surface: #1c1c2b;
+  --ws-border: #353549;
+  --ws-text: #f1f0fa;
+  --ws-text-secondary: #b4b4ca;
+  --ws-text-muted: #a1a1b8;
+  --ws-sidebar: #141323;
+  --ws-sidebar-text: #c5c3d9;
+  --ws-sidebar-active: #49328a;
+  --ws-success: #4ade80;
+  --ws-warning: #fbbf24;
+  --ws-danger: #f87171;
+  --ws-info: #60a5fa;
+  --ws-shadow-sm: 0 2px 8px rgb(0 0 0 / 15%);
+  --ws-shadow-md: 0 8px 24px rgb(0 0 0 / 25%);
+}
+html body {
+  background: var(--ws-background);
+  color: var(--ws-text);
+  font-family: var(--ws-font, var(--font-geist-sans, Arial)), sans-serif;
+}
+.ws-theme-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ws-border);
+  border-radius: 12px;
+  background: var(--ws-surface);
+  color: var(--ws-primary);
+  box-shadow: var(--ws-shadow-md);
+  transition: background-color 150ms ease;
+}
+.ws-theme-toggle:hover {
+  background: var(--ws-primary-soft);
+}
+[data-theme="dark"] :is(
+  .ws-shell,
+  .ws-auth-content,
+  .ws-workspace-selector
+) :is(.bg-white, .bg-slate-50, .bg-gray-50) {
+  background-color: var(--ws-surface);
+}
+[data-theme="dark"] :is(
+  .ws-shell,
+  .ws-auth-content,
+  .ws-workspace-selector
+) :is(.text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800) {
+  color: var(--ws-text);
+}
+[data-theme="dark"] :is(
+  .ws-shell,
+  .ws-auth-content,
+  .ws-workspace-selector
+) :is(.text-slate-700, .text-slate-600, .text-slate-500,
+      .text-gray-700, .text-gray-600, .text-gray-500) {
+  color: var(--ws-text-secondary);
+}
+[data-theme="dark"] :is(
+  .ws-shell,
+  .ws-auth-content,
+  .ws-workspace-selector
+) :is(.border-slate-200, .border-slate-300,
+      .border-gray-200, .border-gray-300) {
+  border-color: var(--ws-border);
+}
+[data-theme="dark"] :is(
+  .ws-shell,
+  .ws-auth-content
+) :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) {
+  background-color: var(--ws-surface);
+  color: var(--ws-text);
+  border-color: var(--ws-border);
+}
+[data-theme="dark"] .ws-kanban section {
+  background-color: #191927;
+  border-color: var(--ws-border);
+}
+[data-theme="dark"] .ws-sidebar-toggle {
+  background: var(--ws-surface);
+  color: var(--ws-primary);
+}
+[data-theme="dark"] .ws-task-details input[type="file"] {
+  background: var(--ws-primary-soft);
+}
+[data-theme="dark"] .ws-task-details input[type="file"]::file-selector-button {
+  background: #6941e8;
+}
+[data-theme="dark"] .ws-analytics-tabs button[aria-pressed="true"] {
+  color: white;
+}
+.ws-shell main {
+  min-width: 0;
+}
+.ws-shell img {
+  max-width: 100%;
+}
+@media (max-width: 1023px) {
+  .ws-sidebar nav {
+    max-width: 100%;
+    scrollbar-width: thin;
+  }
+  .ws-topbar {
+    position: relative;
+  }
+}
+@media (max-width: 640px) {
+  .ws-shell main {
+    padding-inline: 12px;
+    padding-bottom: 76px;
+  }
+  .ws-topbar > div {
+    padding-inline: 12px;
+  }
+  .ws-task-details,
+  .ws-project-card,
+  .ws-workflow-card,
+  .ws-notification-card {
+    overflow-wrap: anywhere;
+  }
+  .ws-theme-toggle {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-shell,
+  .ws-sidebar-toggle,
+  .ws-theme-toggle,
+  .ws-task-card,
+  .ws-project-card {
+    transition: none;
+  }
+}
+/* Theme placement v2 */
+.ws-navbar-theme {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 20px 10px;
+}
+.ws-navbar-theme .ws-theme-toggle,
+.ws-auth-theme .ws-theme-toggle {
+  position: static;
+  flex-shrink: 0;
+  box-shadow: none;
+  width: 40px;
+  height: 40px;
+}
+.ws-auth-theme {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+}
+.ws-theme-toggle:focus-visible {
+  outline: 2px solid var(--ws-primary);
+  outline-offset: 3px;
+}
+[data-theme="dark"] .ws-auth-content {
+  background-color: var(--ws-background);
+  color: var(--ws-text);
+}
+[data-theme="dark"] :is(
+  .ws-auth-content,
+  .ws-shell
+) :is(button, a).text-white {
+  --ws-primary: #6941e8;
+  --ws-primary-hover: #5830d4;
+}
+@media (max-width: 640px) {
+  .ws-auth-theme {
+    top: 12px;
+    right: 12px;
+  }
+  .ws-navbar-theme {
+    padding: 0 12px 8px;
+  }
+}

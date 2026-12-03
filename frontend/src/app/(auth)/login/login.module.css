@@ -1,0 +1,209 @@
+﻿.loginPanel {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  color: var(--ws-text);
+}
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 36px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  background: var(--ws-primary-soft);
+  color: var(--ws-primary);
+}
+.heading h1 {
+  font-size: clamp(28px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--ws-text);
+}
+.heading p {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ws-text-secondary);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.form label {
+  color: var(--ws-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.inputWrapper {
+  position: relative;
+  width: 100%;
+}
+.inputIcon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  color: var(--ws-text-secondary);
+  pointer-events: none;
+}
+.form input.input {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 16px 14px 46px !important;
+  border: 1px solid var(--ws-border);
+  border-radius: 12px;
+  background: var(--ws-surface);
+  color: var(--ws-text);
+  font-size: 14px;
+  transition: border-color 150ms ease,
+              box-shadow 150ms ease;
+}
+.form input.input::placeholder {
+  color: var(--ws-text-secondary);
+  opacity: 1;
+}
+.form input.input:focus {
+  outline: none;
+  border-color: var(--ws-primary);
+  box-shadow: 0 0 0 3px rgb(105 65 232 / 12%);
+}
+.form input.input[aria-invalid="true"] {
+  border-color: var(--ws-danger);
+}
+.form input.passwordInput {
+  padding-right: 54px !important;
+}
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ws-text-secondary);
+  cursor: pointer;
+}
+.passwordToggle:hover {
+  background: var(--ws-primary-soft);
+  color: var(--ws-primary);
+}
+.passwordToggle:focus-visible {
+  outline: 2px solid var(--ws-primary);
+  outline-offset: 2px;
+}
+.form button.submit[type="submit"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #6941e8;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 150ms ease;
+}
+.form button.submit[type="submit"]:not(:disabled):hover {
+  background: #5830d4;
+}
+.form button.submit:focus-visible {
+  outline: 2px solid var(--ws-primary);
+  outline-offset: 3px;
+}
+.registration {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ws-text-secondary);
+}
+.registration a {
+  color: var(--ws-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.registration a:hover {
+  text-decoration: underline;
+}
+.registration a:focus-visible {
+  outline: 2px solid var(--ws-primary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.footer {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ws-border);
+  text-align: center;
+  color: var(--ws-text-secondary);
+}
+.security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.security svg {
+  flex-shrink: 0;
+}
+.footer p {
+  margin-top: 20px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.error {
+  padding: 12px;
+  border: 1px solid var(--ws-danger);
+  border-radius: 10px;
+  color: var(--ws-danger);
+  font-size: 14px;
+  background: transparent;
+}
+.form [id="email-error"],
+.form [id="password-error"] {
+  color: var(--ws-danger);
+}
+@media (max-width: 640px) {
+  .loginPanel {
+    padding-top: 24px;
+  }
+  .heading {
+    margin-bottom: 28px;
+  }
+  .form {
+    gap: 20px;
+  }
+  .footer {
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form input.input,
+  .form button.submit {
+    transition: none;
+  }
+}

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { Bell } from "lucide-react";
 import {
@@ -128,7 +128,8 @@ export function NotificationsPanel({
                 {notifications.data.items.map(item => (
                   <article
                     key={item.id}
-                    className={`rounded-xl border p-4 ${
+                    data-unread={!item.readAt}
+                    className={`ws-notification-card rounded-xl border p-4 ${
                       item.readAt
                         ? "border-slate-200 bg-white"
                         : "border-indigo-200 bg-indigo-50/50"

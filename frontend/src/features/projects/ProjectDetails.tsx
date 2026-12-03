@@ -44,7 +44,7 @@ function ProjectContent({
     );
   }
   return (
-    <div className="space-y-8">
+    <div className="ws-project-details space-y-8">
       <Link
         href={`/${workspace}/projects`}
         className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-indigo-600"

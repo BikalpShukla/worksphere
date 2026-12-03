@@ -1,4 +1,10 @@
-"use client";
+﻿"use client";
+
+import Link from "next/link";
+import { Layers3, ShieldCheck } from "lucide-react";
+import styles from "./login.module.css";
+
+import { AuthLayout } from "@/components/layout/AuthLayout";
 
 import LoginForm from "@/components/forms/LoginForm";
 
@@ -29,19 +35,22 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-8">
-      <div className="w-full max-w-md rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-gray-900">
-            WorkSphere
-          </h1>
-
-          <p className="mt-2 text-sm text-gray-600">
-            {status === "authenticated"
-              ? "Select your workspace"
-              : "Sign in to your account"}
-          </p>
-        </div>
+    <AuthLayout>
+      <div className="w-full max-w-md">
+        {status === "authenticated" ||
+        status === "initializing" ||
+        status === "unavailable" ? (
+          <div className="mb-10">
+            <h1 className="text-3xl font-bold tracking-tight text-[var(--ws-text)]">
+              WorkSphere
+            </h1>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--ws-text-secondary)]">
+              {status === "authenticated"
+                ? "Select your workspace"
+                : "Sign in to your account"}
+            </p>
+          </div>
+        ) : null}
 
         {status === "initializing" ? (
           <p
@@ -84,9 +93,37 @@ export default function LoginPage() {
             <SessionControls />
           </div>
         ) : (
-          <LoginForm onSubmit={handleLogin} />
+          <div className={styles.loginPanel}>
+            <header className={styles.heading}>
+              <div className={styles.logo}>
+                <Layers3 size={30} aria-hidden="true" />
+              </div>
+              <h1>Welcome back!</h1>
+              <p>
+                Sign in to continue to your workspace.
+              </p>
+            </header>
+            <LoginForm onSubmit={handleLogin} />
+            <p className={styles.registration}>
+              New to WorkSphere?{" "}
+              <Link href="/register">
+                Create an account
+              </Link>
+            </p>
+            <footer className={styles.footer}>
+              <div className={styles.security}>
+                <ShieldCheck size={17} aria-hidden="true" />
+                <span>
+                  Secure authentication · Protected workspace
+                </span>
+              </div>
+              <p>
+                © 2026 WorkSphere. All rights reserved.
+              </p>
+            </footer>
+          </div>
         )}
       </div>
-    </main>
+    </AuthLayout>
   );
 }

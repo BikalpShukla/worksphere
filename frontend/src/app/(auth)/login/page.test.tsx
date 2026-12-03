@@ -1,4 +1,4 @@
-import {
+﻿import {
   beforeEach,
   describe,
   expect,
@@ -100,9 +100,7 @@ describe("LoginPage", () => {
     render(<LoginPage />);
 
     expect(
-      screen.getByRole("heading", {
-        name: "WorkSphere",
-      })
+      screen.getByText("WorkSphere", { exact: true })
     ).toBeInTheDocument();
   });
 
@@ -110,8 +108,19 @@ describe("LoginPage", () => {
     render(<LoginPage />);
 
     expect(
-      screen.getByText("Sign in to your account")
+      screen.getByText("Sign in to continue to your workspace.")
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: "Welcome back!",
+        level: 1,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: "Create an account",
+      })
+    ).toHaveAttribute("href", "/register");
 
     expect(
       screen.getByRole("button", {

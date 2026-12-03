@@ -1,5 +1,6 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
+import { ProjectStatusChart } from "./ProjectStatusChart";
 import {
   FolderKanban,
   Activity,
@@ -99,7 +100,8 @@ export function ProjectOverview({
           tone="amber"
         />
       </div>
-      <SectionCard
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
+        <SectionCard
         title="Project overview"
         description="Up to five accessible projects."
         actions={
@@ -124,7 +126,7 @@ export function ProjectOverview({
               <Link
                 key={project.id}
                 href={`/${workspace}/projects/${project.id}`}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-lg px-3 py-4 hover:bg-slate-50"
+                className="ws-project-row flex flex-wrap items-center justify-between gap-3 rounded-xl px-3 py-4 transition-colors hover:bg-violet-50"
               >
                 <div className="min-w-0">
                   <p className="font-semibold text-slate-800">
@@ -146,6 +148,13 @@ export function ProjectOverview({
           View all projects
         </Link>
       </SectionCard>
+        <ProjectStatusChart
+          total={projects.data?.pagination.total}
+          inProgress={inProgress.data?.pagination.total}
+          completed={completed.data?.pagination.total}
+          onHold={onHold.data?.pagination.total}
+        />
+      </div>
     </div>
   );
 }

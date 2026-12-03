@@ -1,0 +1,43 @@
+﻿.ws-workspace-selector button {
+  border-radius: 12px;
+  transition: background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+.ws-workspace-selector button:not(:disabled):hover {
+  box-shadow: 0 4px 16px rgb(105 65 232 / 12%);
+}
+.ws-workspace-selector a {
+  border-color: #ddd4ff;
+  background: var(--ws-primary-soft);
+  color: var(--ws-primary);
+  border-radius: 12px;
+}
+.ws-workspace-selector a:hover {
+  background: #e7dfff;
+}
+.ws-auth-content input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+  min-height: 48px;
+  border-radius: 10px;
+  padding-inline: 14px;
+}
+.ws-auth-content input::placeholder {
+  color: #85899c;
+}
+.ws-auth-content input:focus-visible {
+  border-color: var(--ws-primary);
+  box-shadow: 0 0 0 4px rgb(105 65 232 / 10%);
+}
+.ws-auth-content button[type="submit"] {
+  min-height: 48px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.ws-auth-content button[type="submit"]:not(:disabled) {
+  background: var(--ws-gradient);
+  color: white;
+  box-shadow: 0 4px 12px rgb(105 65 232 / 20%);
+}
+.ws-auth-content button[type="submit"]:not(:disabled):hover {
+  background: var(--ws-primary-hover);
+}

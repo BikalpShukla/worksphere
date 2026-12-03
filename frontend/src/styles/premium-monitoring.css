@@ -1,0 +1,87 @@
+﻿.ws-analytics-tabs {
+  padding: 6px;
+  border: 1px solid var(--ws-border);
+  border-radius: 12px;
+  background: var(--ws-background);
+}
+.ws-analytics-tabs button {
+  flex: 1 1 auto;
+  border-radius: 8px;
+  transition: background-color 180ms ease,
+              box-shadow 180ms ease;
+}
+.ws-analytics-tabs button[aria-pressed="true"] {
+  background: var(--ws-gradient);
+  color: white;
+  box-shadow: 0 3px 8px rgb(105 65 232 / 18%);
+}
+.ws-analytics-tabs button[aria-pressed="false"] {
+  background: transparent;
+  color: var(--ws-text-secondary);
+}
+.ws-analytics-tabs button[aria-pressed="false"]:hover {
+  background: var(--ws-primary-soft);
+  color: var(--ws-primary);
+}
+.ws-notification-card {
+  position: relative;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid var(--ws-border);
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-sm);
+  transition: border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+.ws-notification-card[data-unread="true"] {
+  border-color: #ddd4ff;
+  border-inline-start: 4px solid var(--ws-primary);
+  background: var(--ws-primary-soft);
+}
+.ws-notification-card:hover {
+  box-shadow: var(--ws-shadow-md);
+}
+.ws-notification-card h3 {
+  color: var(--ws-text);
+  overflow-wrap: anywhere;
+}
+.ws-notification-card p {
+  color: var(--ws-text-secondary);
+  overflow-wrap: anywhere;
+}
+.ws-notification-card time {
+  color: var(--ws-text-secondary);
+}
+.ws-audit-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+.ws-audit-table thead {
+  background: var(--ws-background);
+}
+.ws-audit-table th {
+  padding: 14px 16px;
+  color: var(--ws-text-secondary);
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid var(--ws-border);
+}
+.ws-audit-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ws-border);
+  vertical-align: top;
+}
+.ws-audit-table tbody tr:hover {
+  background: var(--ws-primary-soft);
+}
+.ws-audit-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-analytics-tabs button,
+  .ws-notification-card {
+    transition: none;
+  }
+}

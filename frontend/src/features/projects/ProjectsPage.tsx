@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import Link from "next/link";
 import { FolderKanban, Plus, ArrowUpRight, Pencil } from "lucide-react";
@@ -137,7 +137,7 @@ function ProjectsContent({
             {filtered.map(project => (
               <article
                 key={project.id}
-                className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-lg"
+                className="ws-project-card rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-lg"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="rounded-xl bg-indigo-50 p-3 text-indigo-600">

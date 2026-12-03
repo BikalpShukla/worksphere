@@ -1,0 +1,25 @@
+﻿:root {
+  --ws-primary: #6941e8;
+  --ws-primary-hover: #5830d4;
+  --ws-primary-soft: #f0ebff;
+  --ws-accent: #8b5cf6;
+  --ws-background: #f6f7fb;
+  --ws-surface: #ffffff;
+  --ws-border: #e7e8f0;
+  --ws-text: #17172b;
+  --ws-text-secondary: #64677c;
+  --ws-text-muted: #81859a;
+  --ws-sidebar: #17152e;
+  --ws-sidebar-text: #c5c3d9;
+  --ws-sidebar-active: #49328a;
+  --ws-success: #16a34a;
+  --ws-warning: #d97706;
+  --ws-danger: #dc2626;
+  --ws-info: #2563eb;
+  --ws-radius-sm: 8px;
+  --ws-radius-md: 12px;
+  --ws-radius-lg: 16px;
+  --ws-shadow-sm: 0 2px 8px rgb(23 21 46 / 4%);
+  --ws-shadow-md: 0 8px 24px rgb(23 21 46 / 8%);
+  --ws-gradient: linear-gradient(135deg, #4338ca, #7c3aed);
+}

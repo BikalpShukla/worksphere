@@ -1,0 +1,71 @@
+﻿.workspace {
+  background-color: var(--ws-background);
+  color: var(--ws-text);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.brand {
+  color: var(--ws-text);
+}
+.backLink {
+  color: var(--ws-primary);
+}
+.workspace section {
+  background-color: var(--ws-surface);
+  border-color: var(--ws-border);
+  color: var(--ws-text);
+}
+.workspace :is(h1, h2, h3, label) {
+  color: var(--ws-text);
+}
+.workspace :is(input, textarea, select) {
+  background-color: var(--ws-surface);
+  border-color: var(--ws-border);
+  color: var(--ws-text);
+}
+.workspace :is(input, textarea)::placeholder {
+  color: var(--ws-text-muted);
+}
+.workspace :is(input, textarea, select):focus {
+  border-color: var(--ws-primary);
+  box-shadow: 0 0 0 3px var(--ws-primary-soft);
+}
+.workspace button[type="submit"] {
+  background-color: #6941e8;
+  color: #ffffff;
+}
+.workspace button[type="submit"]:hover:not(:disabled) {
+  background-color: #5830d4;
+}
+:global([data-theme="dark"]) .workspace :global(.bg-white),
+:global([data-theme="dark"]) .workspace :global(.bg-slate-50),
+:global([data-theme="dark"]) .workspace :global(.bg-gray-50) {
+  background-color: var(--ws-surface);
+}
+:global([data-theme="dark"]) .workspace :global(.text-slate-900),
+:global([data-theme="dark"]) .workspace :global(.text-slate-800),
+:global([data-theme="dark"]) .workspace :global(.text-gray-900) {
+  color: var(--ws-text);
+}
+:global([data-theme="dark"]) .workspace :global(.text-slate-700),
+:global([data-theme="dark"]) .workspace :global(.text-slate-600),
+:global([data-theme="dark"]) .workspace :global(.text-slate-500),
+:global([data-theme="dark"]) .workspace :global(.text-gray-600) {
+  color: var(--ws-text-secondary);
+}
+:global([data-theme="dark"]) .workspace :global(.border-slate-200),
+:global([data-theme="dark"]) .workspace :global(.border-gray-200) {
+  border-color: var(--ws-border);
+}
+:global([data-theme="dark"]) .workspace :global(.text-indigo-600) {
+  color: var(--ws-primary);
+}
+@media (max-width: 640px) {
+  .workspace {
+    padding-top: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace {
+    transition: none;
+  }
+}

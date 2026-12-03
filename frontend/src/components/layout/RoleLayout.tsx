@@ -1,3 +1,5 @@
+import { ThemeToggle } from "./ThemeToggle";
+import { WorkspaceShell } from "./WorkspaceShell";
 import { canReadAuditLogs } from "@/features/audit/audit-permissions";
 import { ShieldCheck } from "lucide-react";
 import { canReadNotifications } from "@/features/notifications/notification-permissions";
@@ -93,20 +95,20 @@ export default function RoleLayout({
       : []),
   ];
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-      <aside className="bg-slate-950 text-slate-300 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
-        <div className="border-b border-white/10 px-5 py-6">
+    <WorkspaceShell>
+      <aside id="workspace-sidebar" className="ws-sidebar bg-[var(--ws-sidebar)] text-[var(--ws-sidebar-text)] lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+        <div className="border-b border-white/10 px-5 py-7">
           <Link
             href={dashboardPath}
-            className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-indigo-400"
+            className="ws-sidebar-brand flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-indigo-400"
           >
             <span
               aria-hidden="true"
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-violet-900/30"
             >
               <Layers3 size={23} />
             </span>
-            <span className="text-xl font-bold tracking-tight text-white">
+            <span className="ws-sidebar-label text-xl font-bold tracking-tight text-white">
               WorkSphere
             </span>
           </Link>
@@ -115,20 +117,20 @@ export default function RoleLayout({
           aria-label="Main navigation"
           className="flex gap-2 overflow-x-auto px-3 py-4 lg:flex-1 lg:flex-col"
         >
-          <p className="hidden px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500 lg:block">
+          <p className="ws-sidebar-section hidden px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400 lg:block">
             Workspace
           </p>
           {navigation.map(({ label, href, icon: Icon }) => (
             <NavigationLink key={href} href={href}>
               <Icon size={18} aria-hidden="true" />
-              {label}
+              <span className="ws-sidebar-label">{label}</span>
             </NavigationLink>
           ))}
         </nav>
 
       </aside>
       <div className="min-w-0">
-        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <header className="ws-topbar sticky top-0 z-20 border-b backdrop-blur">
           <div className="flex min-h-18 flex-wrap items-center justify-between gap-4 px-5 py-4 lg:px-8">
             <div>
               <p className="text-xs font-medium text-slate-500">
@@ -147,7 +149,10 @@ export default function RoleLayout({
               {sessionControls}
             </div>
           </div>
-        </header>
+        <div className="ws-navbar-theme">
+  <ThemeToggle />
+</div>
+</header>
         <main
           id="main-content"
           className="mx-auto w-full max-w-[1600px] p-5 sm:p-6 lg:p-8"
@@ -155,6 +160,6 @@ export default function RoleLayout({
           {children}
         </main>
       </div>
-    </div>
+    </WorkspaceShell>
   );
 }

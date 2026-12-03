@@ -1,4 +1,8 @@
-﻿import { InvitationsPage } from "@/features/invitations/InvitationsPage";
+import { InvitationsPage } from "@/features/invitations/InvitationsPage";
 export default function Page() {
-  return <InvitationsPage />;
+  return (
+    <div className="ws-management-page">
+      <InvitationsPage />
+    </div>
+  );
 }

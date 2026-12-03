@@ -1,4 +1,8 @@
-﻿import { OrganizationSettings } from "@/features/organizations/OrganizationSettings";
+import { OrganizationSettings } from "@/features/organizations/OrganizationSettings";
 export default function Page() {
-  return <OrganizationSettings />;
+  return (
+    <div className="ws-management-page">
+      <OrganizationSettings />
+    </div>
+  );
 }

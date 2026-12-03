@@ -1,7 +1,7 @@
 "use client";
 import { ShieldCheck, Building2 } from "lucide-react";
 import { useMemberships } from "@/hooks/useMemberships";
-import { PageHeader } from "@/components/dashboard/PageHeader";
+import { PlatformBanner } from "./PlatformBanner";
 import { MetricCard } from "@/components/dashboard/MetricCard";
 import { PlatformHealthPanel } from "./PlatformHealthPanel";
 import { DashboardQuickLinks } from "./DashboardQuickLinks";
@@ -9,11 +9,7 @@ export function PlatformDashboard() {
   const query = useMemberships();
   return (
     <div className="space-y-8">
-      <PageHeader
-        eyebrow="Platform administration"
-        title="Platform Administrator Dashboard"
-        description="Access your platform administration workspace."
-      />
+      <PlatformBanner />
       <div className="grid gap-4 sm:grid-cols-2">
         <MetricCard
           label="Current workspace role"

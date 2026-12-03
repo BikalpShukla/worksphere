@@ -1,0 +1,95 @@
+﻿.ws-project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--ws-border);
+  border-radius: 16px;
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-sm);
+  transition: border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+.ws-project-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: var(--ws-shadow-md);
+}
+.ws-project-card h3 {
+  color: var(--ws-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ws-project-card a:hover {
+  color: var(--ws-primary);
+}
+.ws-task-details {
+  min-width: 0;
+  border: 1px solid var(--ws-border);
+  border-radius: 20px;
+  background: var(--ws-background);
+  padding: 24px;
+  box-shadow: var(--ws-shadow-md);
+}
+.ws-task-details button[aria-pressed="true"] {
+  background: var(--ws-primary-soft);
+  color: var(--ws-primary);
+  border-color: #ddd4ff;
+}
+.ws-task-details button[aria-pressed] {
+  border-radius: 8px;
+  transition: background-color 150ms ease;
+}
+.ws-comment-card {
+  border: 1px solid var(--ws-border);
+  border-radius: 12px;
+  background: var(--ws-background);
+  padding: 16px;
+}
+.ws-comment-card p {
+  overflow-wrap: anywhere;
+}
+.ws-comment-card time {
+  color: var(--ws-text-secondary);
+}
+.ws-task-details textarea {
+  min-height: 110px;
+  border-radius: 12px;
+  resize: vertical;
+}
+.ws-task-details input[type="file"] {
+  max-width: 100%;
+  padding: 12px;
+  border: 1px dashed #c4b5fd;
+  border-radius: 12px;
+  background: var(--ws-primary-soft);
+}
+.ws-task-details input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ws-primary);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ws-activity-timeline {
+  border-color: #ddd4ff;
+}
+.ws-activity-timeline > li {
+  padding-bottom: 16px;
+}
+.ws-activity-timeline > li:last-child {
+  padding-bottom: 0;
+}
+@media (max-width: 640px) {
+  .ws-task-details {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-project-card,
+  .ws-task-details button {
+    transition: none;
+  }
+}

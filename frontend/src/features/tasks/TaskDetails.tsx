@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { useTask } from "@/hooks/useTasks";
 import { CommentsPanel } from "@/features/comments/CommentsPanel";
@@ -45,7 +45,7 @@ export function TaskDetails({
   return (
     <section
       aria-label="Task details"
-      className="space-y-5 rounded-2xl border border-indigo-200 bg-indigo-50/30 p-4"
+      className="ws-task-details space-y-5"
     >
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-semibold text-slate-900">

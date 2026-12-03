@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { Workflow as WorkflowIcon } from "lucide-react";
 import { useWorkflows } from "@/hooks/useWorkflows";
@@ -78,7 +78,7 @@ export function WorkflowsPanel({
                   {workflows.data.items.map(workflow => (
                     <article
                       key={workflow.id}
-                      className="space-y-3 rounded-xl border border-slate-200 p-4"
+                      className="ws-workflow-card space-y-3 rounded-xl border border-slate-200 p-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="font-semibold text-slate-900">

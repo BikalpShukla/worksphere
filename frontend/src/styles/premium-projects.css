@@ -1,0 +1,84 @@
+﻿.ws-kanban {
+  scrollbar-width: thin;
+  scrollbar-color: #c4b5fd transparent;
+  padding-bottom: 20px;
+}
+.ws-kanban section {
+  min-height: 440px;
+  border-radius: 16px;
+}
+.ws-kanban section > header {
+  padding: 8px 4px 12px;
+  border-bottom: 1px solid var(--ws-border);
+}
+.ws-task-card {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--ws-border);
+  border-radius: 12px;
+  background: var(--ws-surface);
+  box-shadow: var(--ws-shadow-sm);
+  transition: border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+.ws-task-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: var(--ws-shadow-md);
+}
+.ws-task-card h3 {
+  font-weight: 600;
+  color: var(--ws-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ws-task-card select {
+  font-size: 12px;
+  border-radius: 8px;
+}
+.ws-task-card button {
+  border-radius: 8px;
+  font-size: 12px;
+}
+.ws-projects-page a {
+  transition: background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 180ms ease;
+}
+.ws-project-details {
+  min-width: 0;
+}
+.ws-project-details > a:first-child {
+  padding: 8px 12px;
+  border: 1px solid var(--ws-border);
+  border-radius: 8px;
+  background: var(--ws-surface);
+}
+.ws-project-details > a:first-child:hover {
+  border-color: #c4b5fd;
+  color: var(--ws-primary);
+}
+.ws-project-details > header {
+  border: 1px solid var(--ws-border);
+  border-radius: 16px;
+  padding: 24px;
+  background: linear-gradient(
+    135deg,
+    var(--ws-surface),
+    var(--ws-primary-soft)
+  );
+}
+.ws-kanban [draggable="true"] {
+  cursor: grab;
+}
+.ws-kanban [draggable="true"]:active {
+  cursor: grabbing;
+}
+@media (max-width: 640px) {
+  .ws-kanban section {
+    width: 270px;
+    min-height: 360px;
+  }
+  .ws-project-details > header {
+    padding: 18px;
+  }
+}

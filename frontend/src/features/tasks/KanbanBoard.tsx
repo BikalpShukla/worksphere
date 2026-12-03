@@ -34,18 +34,18 @@ export function KanbanBoard({
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [target, setTarget] = useState<TaskStatus | null>(null);
   return (
-    <div className="overflow-x-auto pb-4">
-      <div className="flex min-w-max items-start gap-4">
+    <div className="ws-kanban overflow-x-auto pb-4">
+      <div className="flex min-w-max items-start gap-5">
         {taskStatusSchema.options.map(status => {
           const items = tasks.filter(task => task.status === status);
           return (
             <section
               key={status}
               aria-label={status.replaceAll("_", " ")}
-              className={`w-72 shrink-0 rounded-2xl border p-3 transition ${
+              className={`w-80 shrink-0 rounded-2xl border p-3 transition-colors ${
                 target === status
-                  ? "border-indigo-400 bg-indigo-50"
-                  : "border-slate-200 bg-slate-50"
+                  ? "border-violet-400 bg-violet-100"
+                  : "border-[var(--ws-border)] bg-[#f0f1f6]"
               }`}
               onDragOver={event => {
                 if (pending || !draggedId) return;

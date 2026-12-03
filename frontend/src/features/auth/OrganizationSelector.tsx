@@ -107,7 +107,7 @@ export default function OrganizationSelector() {
   return (
     <section
       aria-label="Organization selection"
-      className="flex flex-col gap-4"
+      className="ws-workspace-selector flex flex-col gap-4"
     >
       <h2 className="text-lg font-semibold">
         Select your workspace

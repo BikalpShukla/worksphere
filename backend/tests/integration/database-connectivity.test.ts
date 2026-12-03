@@ -113,7 +113,7 @@ describe("PostgreSQL Connectivity Integration Tests", () => {
         AND table_name <> '_prisma_migrations'
     `;
 
-    expect(result[0]?.table_count).toBe(19);
+    expect(result[0]?.table_count).toBe(20);
   });
 
   it("should contain the initial applied migration", async () => {

@@ -1,4 +1,8 @@
-﻿import { TeamsPage } from "@/features/teams/TeamsPage";
+import { TeamsPage } from "@/features/teams/TeamsPage";
 export default function Page() {
-  return <TeamsPage />;
+  return (
+    <div className="ws-management-page">
+      <TeamsPage />
+    </div>
+  );
 }

@@ -1,4 +1,13 @@
 @import "tailwindcss";
+@import "../styles/design-tokens.css";
+@import "../styles/premium-base.css";
+@import "../styles/premium-forms.css";
+@import "../styles/premium-layout.css";
+@import "../styles/premium-projects.css";
+@import "../styles/premium-collaboration.css";
+@import "../styles/premium-monitoring.css";
+@import "../styles/premium-management.css";
+@import "../styles/premium-theme.css";
 
 :root {
   --background: #f9fafb;

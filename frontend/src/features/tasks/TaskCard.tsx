@@ -28,7 +28,7 @@ export function TaskCard({
   onMove: (task: Task, status: TaskStatus) => void;
 }) {
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
+    <article className="ws-task-card rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge status={task.priority} />
         <StatusBadge status={task.status} />

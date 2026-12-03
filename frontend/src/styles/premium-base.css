@@ -1,0 +1,32 @@
+﻿body {
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection {
+  background: var(--ws-primary-soft);
+  color: var(--ws-text);
+}
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]), select, textarea) {
+  border-radius: var(--ws-radius-sm);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+:where(input, select, textarea):focus-visible {
+  border-color: var(--ws-primary);
+  outline: 2px solid var(--ws-primary);
+  outline-offset: 2px;
+}
+:where(button:not(:disabled)) {
+  cursor: pointer;
+}
+:where(button:disabled) {
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

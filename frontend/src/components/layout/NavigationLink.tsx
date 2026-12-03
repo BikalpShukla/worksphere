@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -18,10 +18,10 @@ export function NavigationLink({
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-indigo-400 ${
+      className={`flex shrink-0 items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-indigo-400 ${
         active
-          ? "bg-indigo-600 text-white shadow-md shadow-indigo-950/20"
-          : "text-slate-300 hover:bg-white/10 hover:text-white"
+          ? "bg-linear-to-r from-violet-700 to-indigo-600 text-white shadow-md shadow-violet-950/20"
+          : "text-[var(--ws-sidebar-text)] hover:bg-white/8 hover:text-white"
       }`}
     >
       {children}

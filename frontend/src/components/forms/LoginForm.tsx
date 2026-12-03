@@ -1,27 +1,30 @@
-"use client";
-
+﻿"use client";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
+import {
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowRight,
+} from "lucide-react";
 import Input from "@/components/ui/Input";
 import Button from "@/components/ui/Button";
 import FormField from "@/components/forms/FormField";
-
 import {
   loginSchema,
   type LoginFormData,
 } from "@/lib/validations/auth.schema";
-
+import styles from "@/app/(auth)/login/login.module.css";
 interface LoginFormProps {
   onSubmit: (data: LoginFormData) => void | Promise<void>;
 }
-
 export default function LoginForm({
   onSubmit,
 }: LoginFormProps) {
   const [submitError, setSubmitError] = useState("");
-
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -33,10 +36,8 @@ export default function LoginForm({
       password: "",
     },
   });
-
   const handleLoginSubmit = async (data: LoginFormData) => {
     setSubmitError("");
-
     try {
       await onSubmit(data);
     } catch {
@@ -45,11 +46,10 @@ export default function LoginForm({
       );
     }
   };
-
   return (
     <form
       onSubmit={handleSubmit(handleLoginSubmit)}
-      className="flex flex-col gap-5"
+      className={styles.form}
       noValidate
     >
       <FormField
@@ -58,56 +58,85 @@ export default function LoginForm({
         error={errors.email?.message}
         required
       >
-        <Input
-          id="email"
-          type="email"
-          placeholder="Enter your email"
-          autoComplete="email"
-          error={errors.email?.message}
-          aria-describedby={
-            errors.email ? "email-error" : undefined
-          }
-          required
-          {...register("email")}
-        />
+        <div className={styles.inputWrapper}>
+          <Mail
+            size={19}
+            className={styles.inputIcon}
+            aria-hidden="true"
+          />
+          <Input
+            id="email"
+            type="email"
+            placeholder="Enter your email address"
+            autoComplete="email"
+            className={styles.input}
+            error={errors.email?.message}
+            aria-describedby={
+              errors.email ? "email-error" : undefined
+            }
+            required
+            {...register("email")}
+          />
+        </div>
       </FormField>
-
       <FormField
         id="password"
         label="Password"
         error={errors.password?.message}
         required
       >
-        <Input
-          id="password"
-          type="password"
-          placeholder="Enter your password"
-          autoComplete="current-password"
-          error={errors.password?.message}
-          aria-describedby={
-            errors.password ? "password-error" : undefined
-          }
-          required
-          {...register("password")}
-        />
+        <div className={styles.inputWrapper}>
+          <Lock
+            size={19}
+            className={styles.inputIcon}
+            aria-hidden="true"
+          />
+          <Input
+            id="password"
+            type={showPassword ? "text" : "password"}
+            placeholder="Enter your password"
+            autoComplete="current-password"
+            className={`${styles.input} ${styles.passwordInput}`}
+            error={errors.password?.message}
+            aria-describedby={
+              errors.password ? "password-error" : undefined
+            }
+            required
+            {...register("password")}
+          />
+          <button
+            type="button"
+            className={styles.passwordToggle}
+            onClick={() => setShowPassword((value) => !value)}
+            aria-label={
+              showPassword ? "Hide password" : "Show password"
+            }
+            aria-controls="password"
+          >
+            {showPassword ? (
+              <EyeOff size={19} aria-hidden="true" />
+            ) : (
+              <Eye size={19} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </FormField>
-
       {submitError && (
         <p
           role="alert"
-          className="rounded-md bg-red-50 p-3 text-sm text-red-600"
+          className={styles.error}
         >
           {submitError}
         </p>
       )}
-
       <Button
         type="submit"
         variant="primary"
         isLoading={isSubmitting}
-        className="w-full"
+        className={styles.submit}
       >
-        Sign In
+        Sign in to WorkSphere
+        <ArrowRight size={18} aria-hidden="true" />
       </Button>
     </form>
   );

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+﻿import { describe, it, expect, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import LoginForm from "@/components/forms/LoginForm";
@@ -12,11 +12,11 @@ describe("LoginForm Component", () => {
     ).toBeInTheDocument();
 
     expect(
-      screen.getByLabelText(/Password/i)
+      screen.getByLabelText(/Password/i, { selector: "input" })
     ).toBeInTheDocument();
 
     expect(
-      screen.getByRole("button", { name: "Sign In" })
+      screen.getByRole("button", { name: "Sign in to WorkSphere" })
     ).toBeInTheDocument();
   });
 
@@ -27,7 +27,7 @@ describe("LoginForm Component", () => {
     render(<LoginForm onSubmit={handleSubmit} />);
 
     await user.click(
-      screen.getByRole("button", { name: "Sign In" })
+      screen.getByRole("button", { name: "Sign in to WorkSphere" })
     );
 
     expect(
@@ -53,12 +53,12 @@ describe("LoginForm Component", () => {
     );
 
     await user.type(
-      screen.getByLabelText(/Password/i),
+      screen.getByLabelText(/Password/i, { selector: "input" }),
       "Password123"
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Sign In" })
+      screen.getByRole("button", { name: "Sign in to WorkSphere" })
     );
 
     expect(
@@ -80,7 +80,7 @@ describe("LoginForm Component", () => {
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Sign In" })
+      screen.getByRole("button", { name: "Sign in to WorkSphere" })
     );
 
     expect(
@@ -102,12 +102,12 @@ describe("LoginForm Component", () => {
     );
 
     await user.type(
-      screen.getByLabelText(/Password/i),
+      screen.getByLabelText(/Password/i, { selector: "input" }),
       "Password123"
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Sign In" })
+      screen.getByRole("button", { name: "Sign in to WorkSphere" })
     );
 
     await waitFor(() => {
@@ -134,13 +134,16 @@ describe("LoginForm Component", () => {
     await user.tab();
 
     expect(
-      screen.getByLabelText(/Password/i)
+      screen.getByLabelText(/Password/i, { selector: "input" })
     ).toHaveFocus();
 
     await user.tab();
-
     expect(
-      screen.getByRole("button", { name: "Sign In" })
+      screen.getByRole("button", { name: "Show password" })
+    ).toHaveFocus();
+    await user.tab();
+    expect(
+      screen.getByRole("button", { name: "Sign in to WorkSphere" })
     ).toHaveFocus();
   });
 
@@ -159,12 +162,12 @@ describe("LoginForm Component", () => {
     );
 
     await user.type(
-      screen.getByLabelText(/Password/i),
+      screen.getByLabelText(/Password/i, { selector: "input" }),
       "Password123"
     );
 
     await user.click(
-      screen.getByRole("button", { name: "Sign In" })
+      screen.getByRole("button", { name: "Sign in to WorkSphere" })
     );
 
     expect(
@@ -177,8 +180,83 @@ describe("LoginForm Component", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByRole("button", { name: "Sign In" })
+        screen.getByRole("button", { name: "Sign in to WorkSphere" })
       ).toBeEnabled();
+    });
+  });
+  it("hides the password by default", () => {
+    render(<LoginForm onSubmit={vi.fn()} />);
+    const password = screen.getByLabelText(/Password/i, {
+      selector: "input",
+    });
+    expect(password).toHaveAttribute("type", "password");
+    expect(
+      screen.getByRole("button", { name: "Show password" })
+    ).toBeInTheDocument();
+  });
+  it("toggles password visibility and preserves its value", async () => {
+    const user = userEvent.setup();
+    render(<LoginForm onSubmit={vi.fn()} />);
+    const password = screen.getByLabelText(/Password/i, {
+      selector: "input",
+    });
+    await user.type(password, "Password123");
+    await user.click(
+      screen.getByRole("button", { name: "Show password" })
+    );
+    expect(password).toHaveAttribute("type", "text");
+    expect(password).toHaveValue("Password123");
+    await user.click(
+      screen.getByRole("button", { name: "Hide password" })
+    );
+    expect(password).toHaveAttribute("type", "password");
+    expect(password).toHaveValue("Password123");
+  });
+  it("does not submit the form when toggling password visibility", async () => {
+    const user = userEvent.setup();
+    const handleSubmit = vi.fn();
+    render(<LoginForm onSubmit={handleSubmit} />);
+    await user.type(
+      screen.getByLabelText(/Email Address/i),
+      "user@example.com"
+    );
+    await user.type(
+      screen.getByLabelText(/Password/i, { selector: "input" }),
+      "Password123"
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Show password" })
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Hide password" })
+    );
+    expect(handleSubmit).not.toHaveBeenCalled();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+  it("submits unchanged credentials when password is visible", async () => {
+    const user = userEvent.setup();
+    const handleSubmit = vi.fn();
+    render(<LoginForm onSubmit={handleSubmit} />);
+    await user.type(
+      screen.getByLabelText(/Email Address/i),
+      "user@example.com"
+    );
+    await user.type(
+      screen.getByLabelText(/Password/i, { selector: "input" }),
+      "Password123"
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Show password" })
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Sign in to WorkSphere" })
+    );
+    await waitFor(() => {
+      expect(handleSubmit).toHaveBeenCalledTimes(1);
+    });
+    expect(handleSubmit.mock.calls[0][0]).toEqual({
+      email: "user@example.com",
+      password: "Password123",
     });
   });
 });

@@ -1,4 +1,4 @@
-﻿import { z } from "zod";
+import { z } from "zod";
 import { auditEventSchema } from "@/types/business.types";
 type AuditEvent = z.infer<typeof auditEventSchema>;
 function OutcomeBadge({
@@ -26,7 +26,7 @@ export function AuditLogTable({
 }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-slate-200">
-      <table className="w-full text-left text-sm">
+      <table className="ws-audit-table w-full text-left text-sm">
         <caption className="sr-only">
           Organization audit events
         </caption>

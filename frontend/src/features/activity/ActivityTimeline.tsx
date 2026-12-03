@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { Activity } from "lucide-react";
 import { SectionCard } from "@/components/dashboard/SectionCard";
 import { EmptyState } from "@/components/feedback/EmptyState";
@@ -29,7 +29,7 @@ export function ActivityTimeline({
           icon={<Activity size={24} />}
         />
       ) : (
-        <ol className="ml-3 space-y-5 border-l border-slate-200">
+        <ol className="ws-activity-timeline ml-3 space-y-5 border-l">
           {items.map(item => (
             <li key={item.id} className="relative pl-6">
               <span

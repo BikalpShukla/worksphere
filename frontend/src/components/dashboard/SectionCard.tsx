@@ -15,18 +15,18 @@ export function SectionCard({
 }: SectionCardProps) {
   return (
     <section
-      className={`min-w-0 rounded-2xl border border-slate-200 bg-white shadow-sm ${className}`}
+      className={`min-w-0 rounded-2xl border border-[var(--ws-border)] bg-[var(--ws-surface)] p-5 shadow-[var(--ws-shadow-sm)] sm:p-6 ${className}`}
     >
       {(title || description || actions) && (
-        <div className="flex flex-col gap-3 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+        <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
             {title && (
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-lg font-semibold tracking-tight text-[var(--ws-text)]">
                 {title}
               </h2>
             )}
             {description && (
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm leading-relaxed text-[var(--ws-text-secondary)]">
                 {description}
               </p>
             )}
@@ -38,7 +38,7 @@ export function SectionCard({
           )}
         </div>
       )}
-      <div className="p-5">{children}</div>
+      {children}
     </section>
   );
 }
