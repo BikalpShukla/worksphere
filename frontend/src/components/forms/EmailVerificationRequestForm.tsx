@@ -243,7 +243,7 @@ export default function EmailVerificationRequestForm() {
               setFieldError("");
               setServerError("");
             }}
-            className="w-full rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface)] py-3 pl-11 pr-4 text-sm text-[var(--ws-text)] outline-none focus:border-[var(--ws-primary)]"
+            className="w-full rounded-xl border border-[var(--ws-border)] bg-[var(--ws-surface)] py-3 pl-11! pr-4 text-sm text-[var(--ws-text)] outline-none focus:border-[var(--ws-primary)]"
           />
         </div>
         {fieldError && (
